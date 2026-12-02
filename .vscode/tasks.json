@@ -1,0 +1,12 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"type": "shell",
+			"command": "corepack yarn watch",
+			"problemMatcher": "$tsc-watch",
+			"isBackground": true,
+			"label": "yarn: watch"
+		}
+	]
+}

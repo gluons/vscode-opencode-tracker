@@ -1,0 +1,84 @@
+{
+  "name": "vscode-opencode-tracker",
+  "displayName": "OpenCode Go Usage",
+  "description": "Display OpenCode Go usage in the VS Code sidebar.",
+  "version": "0.0.1",
+  "publisher": "saran-tanpituckpong",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://gitlab.com/gluons/vscode-opencode-tracker.git"
+  },
+  "packageManager": "yarn@4.19.0",
+  "prettier": "@gluons/prettier-config",
+  "main": "./out/extension.js",
+  "engines": {
+    "node": ">=20",
+    "vscode": "^1.96.0"
+  },
+  "scripts": {
+    "clean": "rm -rf out",
+    "compile": "yarn clean && tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "format": "prettier --write '**/*.{ts,json,jsonc}' '.vscode/**/*.{json,jsonc}'",
+    "format:check": "prettier --check '**/*.{ts,json,jsonc}' '.vscode/**/*.{json,jsonc}'",
+    "test": "yarn compile && tsc -p tsconfig.test.json && node --test out/test/test/*.test.js",
+    "package": "yarn compile && vsce package --no-dependencies"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onView:opencodeGoUsage"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "opencodeGo",
+          "title": "OpenCode Go",
+          "icon": "$(pulse)"
+        }
+      ]
+    },
+    "views": {
+      "opencodeGo": [
+        {
+          "id": "opencodeGoUsage",
+          "name": "Usage",
+          "type": "webview"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "opencodeGo.configure",
+        "title": "Configure API Key",
+        "category": "OpenCode Go"
+      },
+      {
+        "command": "opencodeGo.refresh",
+        "title": "Refresh Usage",
+        "category": "OpenCode Go",
+        "icon": "$(refresh)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "opencodeGo.refresh",
+          "when": "view == opencodeGoUsage",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "devDependencies": {
+    "@gluons/prettier-config": "^3.1.1",
+    "@types/node": "^22.10.2",
+    "@types/vscode": "^1.96.0",
+    "@vscode/vsce": "^4.1.1",
+    "prettier": "^3.9.10",
+    "typescript": "^7.0.2"
+  }
+}

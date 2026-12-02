@@ -1,0 +1,53 @@
+# Agent instructions
+
+## Project
+
+This repository is intended for a VS Code extension that displays OpenCode Go
+usage in a panel on the left sidebar. Use TypeScript for implementation and
+Yarn 4 with the `node_modules` linker for dependency management.
+
+## OpenCode Go usage API
+
+- Refer to the [official Go documentation](https://opencode.ai/docs/console/go/#usage)
+  for the current API contract and limits.
+- Retrieve usage with `GET https://opencode.ai/inference/go/v1/usage` and an
+  `Authorization: Bearer <token>` header. Use a key covered by the user's Go
+  subscription; the documentation describes which personal and service account
+  keys are eligible for each plan.
+- The response contains `usage.rolling`, `usage.weekly`, and `usage.monthly`.
+  Each meter has `status` (`ok` or `rate-limited`), `percent` (used, 0-100),
+  and `resetsAt` (ISO 8601). Show usage as used, not remaining, and preserve
+  the distinction between the 5-hour, weekly, and monthly limits.
+- Handle HTTP 401 (invalid key), HTTP 403 (key not covered by a subscription),
+  network failures, and unexpected responses explicitly. Do not display failed
+  requests as successful zero usage. API details and limits may change; verify
+  the documentation rather than hard-coding assumptions about plans or models.
+
+## Extension development
+
+- Keep the usage display in the left sidebar and follow VS Code's contribution
+  and accessibility conventions. Ensure loading, empty, and error states are
+  understandable.
+- Accept the user's OpenCode Go API key through a masked input and store it
+  using VS Code's secret storage, not source files, ordinary settings, logs,
+  or webview content. Never commit credentials or include them in diagnostics.
+  Use mocked API responses in automated tests.
+- Keep HTTP and response validation separate from presentation so usage
+  parsing and error handling can be tested without a live account.
+- Cover the three meters, reset times, rate-limited status, authentication and
+  entitlement errors, malformed responses, and network failures when the
+  implementation and test framework exist.
+
+## Setup, testing, and release
+
+- Install dependencies: `corepack yarn install --immutable`
+- Development build: `corepack yarn watch`
+- Compile: `corepack yarn compile`
+- Format TypeScript and JSON: `corepack yarn format`
+- Check TypeScript and JSON formatting: `corepack yarn format:check`
+- Unit tests: `corepack yarn test`
+- Focused test: `corepack yarn compile && corepack yarn tsc -p tsconfig.test.json && node --test out/test/test/api.test.js`
+- Package VSIX: `corepack yarn package` (the extension has no runtime dependencies;
+  revisit `--no-dependencies` if any are added)
+- Debug: open the repository in VS Code and press `F5` to launch the Extension Development Host.
+- No lint or publishing workflow is configured yet.

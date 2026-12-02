@@ -1,0 +1,55 @@
+import * as vscode from 'vscode';
+import { UsageViewProvider } from './usageViewProvider';
+
+export function activate(context: vscode.ExtensionContext): void {
+	const provider = new UsageViewProvider(context.secrets, () =>
+		vscode.commands.executeCommand('opencodeGo.configure')
+	);
+
+	context.subscriptions.push(
+		vscode.window.registerWebviewViewProvider(
+			UsageViewProvider.viewType,
+			provider
+		),
+		vscode.commands.registerCommand('opencodeGo.configure', async () => {
+			const revision = provider.getCredentialRevision();
+			const token = await vscode.window.showInputBox({
+				title: 'OpenCode Go API Key',
+				prompt: 'Enter an eligible OpenCode API key',
+				password: true,
+				ignoreFocusOut: true
+			});
+			if (token === undefined) {
+				return;
+			}
+			if (!token.trim()) {
+				void vscode.window.showErrorMessage(
+					'An API key cannot be empty.'
+				);
+				return;
+			}
+			try {
+				if (await provider.saveKey(token.trim(), revision)) {
+					void vscode.window.showInformationMessage(
+						'OpenCode Go API key saved.'
+					);
+				} else {
+					void vscode.window.showInformationMessage(
+						'The API key was not saved because sign out occurred.'
+					);
+				}
+			} catch {
+				void vscode.window.showErrorMessage(
+					'Could not save the OpenCode Go API key.'
+				);
+			}
+		}),
+		vscode.commands.registerCommand('opencodeGo.refresh', () =>
+			provider.refresh()
+		)
+	);
+}
+
+export function deactivate(): void {
+	// No cleanup is needed; subscriptions are disposed by VS Code.
+}
