@@ -50,4 +50,7 @@ Yarn 4 with the `node_modules` linker for dependency management.
 - Package VSIX: `yarn package` (the extension has no runtime dependencies;
   revisit `--no-dependencies` if any are added)
 - Debug: open the repository in VS Code and press `F5` to launch the Extension Development Host.
+- TypeScript 7 (native) has no `lib/tsserver.js`, so do not set `js/ts.tsdk.path`
+  to `node_modules/typescript/lib`. Install the TypeScript (Native Preview)
+  extension for editor support; `yarn compile` uses the workspace TS 7 binary.
 - No lint or publishing workflow is configured yet.
