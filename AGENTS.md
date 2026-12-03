@@ -40,14 +40,14 @@ Yarn 4 with the `node_modules` linker for dependency management.
 
 ## Setup, testing, and release
 
-- Install dependencies: `corepack yarn install --immutable`
-- Development build: `corepack yarn watch`
-- Compile: `corepack yarn compile`
-- Format TypeScript and JSON: `corepack yarn format`
-- Check TypeScript and JSON formatting: `corepack yarn format:check`
-- Unit tests: `corepack yarn test`
-- Focused test: `corepack yarn compile && corepack yarn tsc -p tsconfig.test.json && node --test out/test/test/api.test.js`
-- Package VSIX: `corepack yarn package` (the extension has no runtime dependencies;
+- Install dependencies: `yarn install --immutable`
+- Development build: `yarn watch`
+- Compile: `yarn compile`
+- Format TypeScript and JSON: `yarn format`
+- Check TypeScript and JSON formatting: `yarn format:check`
+- Unit tests: `yarn test`
+- Focused test: `yarn compile && yarn tsc -p tsconfig.test.json && node --test out/test/test/api.test.js`
+- Package VSIX: `yarn package` (the extension has no runtime dependencies;
   revisit `--no-dependencies` if any are added)
 - Debug: open the repository in VS Code and press `F5` to launch the Extension Development Host.
 - No lint or publishing workflow is configured yet.
