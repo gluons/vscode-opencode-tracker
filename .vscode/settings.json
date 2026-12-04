@@ -1,5 +1,6 @@
 {
 	"js/ts.tsdk.path": "node_modules/typescript",
+	"js/ts.experimental.useTsgo": true,
 	"github.copilot.chat.commitMessageGeneration.instructions": [
 		{
 			"file": ".github/copilot-commit-message-instructions.md"
