@@ -28,9 +28,6 @@
   "categories": [
     "Other"
   ],
-  "activationEvents": [
-    "onView:opencodeGoUsage"
-  ],
   "contributes": {
     "viewsContainers": {
       "activitybar": [
@@ -46,7 +43,8 @@
         {
           "id": "opencodeGoUsage",
           "name": "Usage",
-          "type": "webview"
+          "type": "webview",
+          "icon": "$(pulse)"
         }
       ]
     },
