@@ -1,7 +1,9 @@
 import type * as vscode from 'vscode';
+import dayjs from 'dayjs';
 import { fetchUsage, Usage, UsageError } from './api';
 
 export const SECRET_KEY = 'opencodeGo.apiKey';
+export const DEFAULT_RESET_AT_DATE_TIME_FORMAT = 'DD/MM/YYYY HH:mm:ss';
 
 export class UsageViewProvider implements vscode.WebviewViewProvider {
 	public static readonly viewType = 'opencodeGoUsage';
@@ -21,7 +23,9 @@ export class UsageViewProvider implements vscode.WebviewViewProvider {
 			'get' | 'store' | 'delete'
 		>,
 		private readonly configure: () => Thenable<unknown>,
-		private readonly loadUsage: typeof fetchUsage = fetchUsage
+		private readonly loadUsage: typeof fetchUsage = fetchUsage,
+		private readonly getResetAtDateTimeFormat: () => string = () =>
+			DEFAULT_RESET_AT_DATE_TIME_FORMAT
 	) {}
 
 	resolveWebviewView(
@@ -263,7 +267,9 @@ export class UsageViewProvider implements vscode.WebviewViewProvider {
 	}
 
 	private renderMeter(label: string, meter: Usage['rolling']): string {
-		const reset = new Date(meter.resetsAt).toLocaleString();
+		const reset = dayjs(meter.resetsAt).format(
+			this.getResetAtDateTimeFormat()
+		);
 		const status =
 			meter.status === 'rate-limited' ? 'Rate limited' : 'Available';
 		return `

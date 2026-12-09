@@ -1,9 +1,18 @@
 import * as vscode from 'vscode';
-import { UsageViewProvider } from './usageViewProvider';
+import {
+	DEFAULT_RESET_AT_DATE_TIME_FORMAT,
+	UsageViewProvider
+} from './usageViewProvider';
 
 export function activate(context: vscode.ExtensionContext): void {
-	const provider = new UsageViewProvider(context.secrets, () =>
-		vscode.commands.executeCommand('opencodeGo.configure')
+	const provider = new UsageViewProvider(
+		context.secrets,
+		() => vscode.commands.executeCommand('opencodeGo.configure'),
+		undefined,
+		() =>
+			vscode.workspace
+				.getConfiguration('opencodeGoUsageTracker')
+				.get('resetAtDateTimeFormat', DEFAULT_RESET_AT_DATE_TIME_FORMAT)
 	);
 
 	context.subscriptions.push(

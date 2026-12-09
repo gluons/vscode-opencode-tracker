@@ -77,6 +77,98 @@ test('sign out button removes the secret and returns to the unconfigured view', 
 	assert.match(view.webview.html, /Connect an OpenCode Go API key/);
 });
 
+test('reset times use the configured date and time format', async () => {
+	const provider = new UsageViewProvider(
+		{
+			async get() {
+				return 'test-key';
+			},
+			async store() {},
+			async delete() {}
+		},
+		async () => {},
+		async () => usage,
+		() => 'YYYY-MM-DD HH:mm:ss MMM [<local>]'
+	);
+	const view = createView();
+	resolveView(provider, view.view);
+	await provider.refresh();
+	const date = new Date(meter.resetsAt);
+	const expected = [
+		date.getFullYear(),
+		String(date.getMonth() + 1).padStart(2, '0'),
+		String(date.getDate()).padStart(2, '0')
+	].join('-');
+	const time = [
+		String(date.getHours()).padStart(2, '0'),
+		String(date.getMinutes()).padStart(2, '0'),
+		String(date.getSeconds()).padStart(2, '0')
+	].join(':');
+	const month = [
+		'Jan',
+		'Feb',
+		'Mar',
+		'Apr',
+		'May',
+		'Jun',
+		'Jul',
+		'Aug',
+		'Sep',
+		'Oct',
+		'Nov',
+		'Dec'
+	][date.getMonth()];
+
+	assert.equal(
+		(
+			view.webview.html.match(
+				new RegExp(
+					`Resets ${expected} ${time} ${month} &lt;local&gt;`,
+					'g'
+				)
+			) ?? []
+		).length,
+		3
+	);
+});
+
+test('reset times default to DD/MM/YYYY HH:mm:ss', async () => {
+	const provider = new UsageViewProvider(
+		{
+			async get() {
+				return 'test-key';
+			},
+			async store() {},
+			async delete() {}
+		},
+		async () => {},
+		async () => usage
+	);
+	const view = createView();
+	resolveView(provider, view.view);
+	await provider.refresh();
+	const date = new Date(meter.resetsAt);
+	const datePart = [
+		String(date.getDate()).padStart(2, '0'),
+		String(date.getMonth() + 1).padStart(2, '0'),
+		date.getFullYear()
+	].join('/');
+	const timePart = [
+		String(date.getHours()).padStart(2, '0'),
+		String(date.getMinutes()).padStart(2, '0'),
+		String(date.getSeconds()).padStart(2, '0')
+	].join(':');
+
+	assert.equal(
+		(
+			view.webview.html.match(
+				new RegExp(`Resets ${datePart} ${timePart}`, 'g')
+			) ?? []
+		).length,
+		3
+	);
+});
+
 test('a sign out failure keeps the key and reports the error', async () => {
 	const secrets = {
 		async get() {

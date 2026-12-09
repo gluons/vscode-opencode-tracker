@@ -1,4 +1,4 @@
-# OpenCode Go Usage
+# OpenCode Go Usage Tracker
 
 A VS Code extension that shows OpenCode Go usage in the left sidebar.
 
@@ -37,6 +37,13 @@ The API key is stored in VS Code SecretStorage. It is never written to source fi
 Select **Sign out** in the usage view to remove the stored key from this
 extension. This does not revoke the key in OpenCode.
 
+Reset times use the `opencodeGoUsageTracker.resetAtDateTimeFormat` setting,
+which defaults to `DD/MM/YYYY HH:mm:ss`. It uses
+[Day.js format tokens](https://day.js.org/docs/en/display/format) and local
+time. Use square brackets for literal text. If you previously configured
+`opencodeGo.resetAtDateTimeFormat`, move its value to the new setting. Formats
+configured with the previous token syntax must also be updated (for example,
+replace `dd` and `yyyy` with `DD` and `YYYY`).
+
 The project uses Yarn 4 with the `node_modules` linker. The package command
-omits dependencies because the extension currently has no runtime dependencies;
-revisit that option if runtime dependencies are added.
+uses npm to include production dependencies in the VSIX.

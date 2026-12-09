@@ -750,6 +750,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"dayjs@npm:^1.11.23":
+  version: 1.11.23
+  resolution: "dayjs@npm:1.11.23"
+  checksum: 10c0/69ab04bf19c676e44ab50cc2fca223d265f3dafd107151ef3b0f3ad74d360c37caa602abe62f87cb25d90bd9f6bee003698af47df5b0dbf10a998b7b5f3bb3f1
+  languageName: node
+  linkType: hard
+
 "debug@npm:4, debug@npm:^4.3.4, debug@npm:^4.4.1":
   version: 4.4.3
   resolution: "debug@npm:4.4.3"
@@ -1181,6 +1188,20 @@ __metadata:
   languageName: node
   linkType: hard
 
+"opencode-go-usage-tracker@workspace:.":
+  version: 0.0.0-use.local
+  resolution: "opencode-go-usage-tracker@workspace:."
+  dependencies:
+    "@gluons/prettier-config": "npm:^3.1.1"
+    "@types/node": "npm:^22.10.2"
+    "@types/vscode": "npm:^1.96.0"
+    "@vscode/vsce": "npm:^4.1.1"
+    dayjs: "npm:^1.11.23"
+    prettier: "npm:^3.9.10"
+    typescript: "npm:^7.0.2"
+  languageName: unknown
+  linkType: soft
+
 "parse5@npm:^8.0.1":
   version: 8.1.1
   resolution: "parse5@npm:8.1.1"
@@ -1564,19 +1585,6 @@ __metadata:
   checksum: 10c0/ab40c6f1399e0ad5b5de7f295bb93f79f80a7cda919324d4682e388d937f1e50d6127d8cd6aa46c38bb185f4905e53bdad4cdc36ec5c14ec730e5954422f06ab
   languageName: node
   linkType: hard
-
-"vscode-opencode-tracker@workspace:.":
-  version: 0.0.0-use.local
-  resolution: "vscode-opencode-tracker@workspace:."
-  dependencies:
-    "@gluons/prettier-config": "npm:^3.1.1"
-    "@types/node": "npm:^22.10.2"
-    "@types/vscode": "npm:^1.96.0"
-    "@vscode/vsce": "npm:^4.1.1"
-    prettier: "npm:^3.9.10"
-    typescript: "npm:^7.0.2"
-  languageName: unknown
-  linkType: soft
 
 "wsl-utils@npm:^1.0.0":
   version: 1.0.1

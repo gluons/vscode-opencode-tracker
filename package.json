@@ -1,6 +1,6 @@
 {
-  "name": "vscode-opencode-tracker",
-  "displayName": "OpenCode Go Usage",
+  "name": "opencode-go-usage-tracker",
+  "displayName": "OpenCode Go Usage Tracker",
   "description": "Display OpenCode Go usage in the VS Code sidebar.",
   "version": "0.0.1",
   "publisher": "saran-tanpituckpong",
@@ -23,7 +23,7 @@
     "format": "prettier --write '**/*.{ts,json,jsonc}' '.vscode/**/*.{json,jsonc}'",
     "format:check": "prettier --check '**/*.{ts,json,jsonc}' '.vscode/**/*.{json,jsonc}'",
     "test": "yarn compile && tsc -p tsconfig.test.json && node --test out/test/test/*.test.js",
-    "package": "yarn compile && vsce package --no-dependencies"
+    "package": "yarn compile && vsce package --no-yarn"
   },
   "categories": [
     "Other"
@@ -69,7 +69,20 @@
           "group": "navigation"
         }
       ]
+    },
+    "configuration": {
+      "title": "OpenCode Go Usage Tracker",
+      "properties": {
+        "opencodeGoUsageTracker.resetAtDateTimeFormat": {
+          "type": "string",
+          "default": "DD/MM/YYYY HH:mm:ss",
+          "markdownDescription": "Date and time format for usage reset times using [Day.js format tokens](https://day.js.org/docs/en/display/format). Use square brackets for literal text."
+        }
+      }
     }
+  },
+  "dependencies": {
+    "dayjs": "^1.11.23"
   },
   "devDependencies": {
     "@gluons/prettier-config": "^3.1.1",
