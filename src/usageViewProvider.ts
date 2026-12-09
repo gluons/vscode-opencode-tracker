@@ -14,6 +14,7 @@ export class UsageViewProvider implements vscode.WebviewViewProvider {
 	private hasKey = false;
 	private generation = 0;
 	private signingOut = false;
+	private confirmingSignOut = false;
 	private credentialRevision = 0;
 	private readonly pendingSaves = new Set<Promise<void>>();
 
@@ -25,7 +26,9 @@ export class UsageViewProvider implements vscode.WebviewViewProvider {
 		private readonly configure: () => Thenable<unknown>,
 		private readonly loadUsage: typeof fetchUsage = fetchUsage,
 		private readonly getResetAtDateTimeFormat: () => string = () =>
-			DEFAULT_RESET_AT_DATE_TIME_FORMAT
+			DEFAULT_RESET_AT_DATE_TIME_FORMAT,
+		private readonly confirmSignOut: () => Thenable<boolean> = async () =>
+			true
 	) {}
 
 	resolveWebviewView(
@@ -45,7 +48,7 @@ export class UsageViewProvider implements vscode.WebviewViewProvider {
 			} else if (message.command === 'refresh') {
 				void this.refresh();
 			} else if (message.command === 'signOut') {
-				void this.signOut();
+				void this.requestSignOut();
 			}
 		});
 		void this.refresh();
@@ -113,6 +116,25 @@ export class UsageViewProvider implements vscode.WebviewViewProvider {
 					: 'An unexpected error occurred while loading usage.';
 		}
 		this.render();
+	}
+
+	async requestSignOut(): Promise<void> {
+		if (this.signingOut || this.confirmingSignOut) {
+			return;
+		}
+		this.confirmingSignOut = true;
+		let confirmed: boolean;
+		try {
+			confirmed = await this.confirmSignOut();
+		} catch {
+			confirmed = false;
+		} finally {
+			this.confirmingSignOut = false;
+		}
+		if (!confirmed) {
+			return;
+		}
+		await this.signOut();
 	}
 
 	async signOut(): Promise<void> {

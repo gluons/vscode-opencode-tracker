@@ -35,7 +35,8 @@ yarn package
 
 The API key is stored in VS Code SecretStorage. It is never written to source files or ordinary settings.
 Select **Sign out** in the usage view to remove the stored key from this
-extension. This does not revoke the key in OpenCode.
+extension. A confirmation dialog appears before the key is removed. This does
+not revoke the key in OpenCode.
 
 Reset times use the `opencodeGoUsageTracker.resetAtDateTimeFormat` setting,
 which defaults to `DD/MM/YYYY HH:mm:ss`. It uses

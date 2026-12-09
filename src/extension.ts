@@ -12,7 +12,19 @@ export function activate(context: vscode.ExtensionContext): void {
 		() =>
 			vscode.workspace
 				.getConfiguration('opencodeGoUsageTracker')
-				.get('resetAtDateTimeFormat', DEFAULT_RESET_AT_DATE_TIME_FORMAT)
+				.get(
+					'resetAtDateTimeFormat',
+					DEFAULT_RESET_AT_DATE_TIME_FORMAT
+				),
+		async () =>
+			(await vscode.window.showWarningMessage(
+				'Sign out of OpenCode Go?',
+				{
+					modal: true,
+					detail: 'The API key stored for this editor will be removed. You can connect it again at any time.'
+				},
+				'Sign Out'
+			)) === 'Sign Out'
 	);
 
 	context.subscriptions.push(

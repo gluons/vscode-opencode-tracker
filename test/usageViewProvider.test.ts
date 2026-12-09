@@ -261,6 +261,106 @@ test('a request completing after sign out cannot restore usage', async () => {
 	assert.doesNotMatch(view.webview.html, /42% used|<button id="signOut">/);
 });
 
+test('sign out asks for confirmation and keeps the key when declined', async () => {
+	let key: string | undefined = 'test-key';
+	const deleted: string[] = [];
+	let prompts = 0;
+	const provider = new UsageViewProvider(
+		{
+			async get() {
+				return key;
+			},
+			async store(_name: string, value: string) {
+				key = value;
+			},
+			async delete(name: string) {
+				deleted.push(name);
+				key = undefined;
+			}
+		},
+		async () => {},
+		async () => usage,
+		undefined,
+		async () => {
+			++prompts;
+			return false;
+		}
+	);
+	const view = createView();
+	resolveView(provider, view.view);
+	await provider.refresh();
+	assert.match(view.webview.html, /42% used/);
+
+	view.send('signOut');
+	await new Promise<void>(resolve => setImmediate(resolve));
+	assert.equal(prompts, 1);
+	assert.deepEqual(deleted, []);
+	assert.equal(key, 'test-key');
+	assert.match(view.webview.html, /42% used/);
+	assert.match(view.webview.html, /<button id="signOut">Sign out<\/button>/);
+});
+
+test('sign out removes the key when confirmed', async () => {
+	let key: string | undefined = 'test-key';
+	const deleted: string[] = [];
+	const provider = new UsageViewProvider(
+		{
+			async get() {
+				return key;
+			},
+			async store(_name: string, value: string) {
+				key = value;
+			},
+			async delete(name: string) {
+				deleted.push(name);
+				key = undefined;
+			}
+		},
+		async () => {},
+		async () => usage,
+		undefined,
+		async () => true
+	);
+	const view = createView();
+	resolveView(provider, view.view);
+	await provider.refresh();
+
+	await provider.requestSignOut();
+	assert.deepEqual(deleted, [SECRET_KEY]);
+	assert.equal(key, undefined);
+	assert.match(view.webview.html, /Connect an OpenCode Go API key/);
+});
+
+test('a failed confirmation leaves the API key in place', async () => {
+	let key: string | undefined = 'test-key';
+	const deleted: string[] = [];
+	const provider = new UsageViewProvider(
+		{
+			async get() {
+				return key;
+			},
+			async store() {},
+			async delete(name: string) {
+				deleted.push(name);
+			}
+		},
+		async () => {},
+		async () => usage,
+		undefined,
+		async () => {
+			throw new Error('dialog failed');
+		}
+	);
+	const view = createView();
+	resolveView(provider, view.view);
+	await provider.refresh();
+
+	await provider.requestSignOut();
+	assert.deepEqual(deleted, []);
+	assert.equal(key, 'test-key');
+	assert.match(view.webview.html, /42% used/);
+});
+
 test('sign out prevents an earlier key prompt from saving afterward', async () => {
 	let key: string | undefined = 'old-key';
 	const provider = new UsageViewProvider(
