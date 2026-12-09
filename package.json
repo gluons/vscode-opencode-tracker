@@ -20,8 +20,8 @@
     "clean": "rm -rf out",
     "compile": "yarn clean && tsc -p ./",
     "watch": "tsc -watch -p ./",
-    "format": "prettier --write '**/*.{ts,json,jsonc}' '.vscode/**/*.{json,jsonc}'",
-    "format:check": "prettier --check '**/*.{ts,json,jsonc}' '.vscode/**/*.{json,jsonc}'",
+    "format": "prettier --write '**/*.{ts,json,jsonc}' 'resources/**/*.{html,css,js}' '.vscode/**/*.{json,jsonc}'",
+    "format:check": "prettier --check '**/*.{ts,json,jsonc}' 'resources/**/*.{html,css,js}' '.vscode/**/*.{json,jsonc}'",
     "test": "yarn compile && tsc -p tsconfig.test.json && node --test out/test/test/*.test.js",
     "package": "yarn compile && vsce package --no-yarn"
   },

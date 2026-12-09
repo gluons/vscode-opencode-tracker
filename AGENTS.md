@@ -28,6 +28,10 @@ Yarn 4 with the `node_modules` linker for dependency management.
 - Keep the usage display in the left sidebar and follow VS Code's contribution
   and accessibility conventions. Ensure loading, empty, and error states are
   understandable.
+- Keep the webview UI in the `resources/` files (`usage.html`, `usage.css`,
+  `usage.js`) rather than inline template strings. `UsageViewProvider` loads
+  them and fills the `{{BODY}}`, `{{PILL}}`, `{{SIGN_OUT}}`, `{{STYLES}}`, and
+  `{{CSP_SOURCE}}` placeholders when building the webview HTML.
 - Accept the user's OpenCode Go API key through a masked input and store it
   using VS Code's secret storage, not source files, ordinary settings, logs,
   or webview content. Never commit credentials or include them in diagnostics.
