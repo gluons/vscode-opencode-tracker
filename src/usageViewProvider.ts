@@ -228,7 +228,7 @@ export class UsageViewProvider implements vscode.WebviewViewProvider {
 		if (meters.some(meter => meter.status === 'rate-limited')) {
 			return '<span class="pill limited">Rate limited</span>';
 		}
-		return '<span class="pill ok">All limits OK</span>';
+		return '<span class="pill ok">No limits reached</span>';
 	}
 
 	private renderLoading(): string {
