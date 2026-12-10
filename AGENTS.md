@@ -50,7 +50,7 @@ Yarn 4 with the `node_modules` linker for dependency management.
 - Format TypeScript and JSON: `yarn format`
 - Check TypeScript and JSON formatting: `yarn format:check`
 - Unit tests: `yarn test`
-- Focused test: `yarn compile && yarn tsc -p tsconfig.test.json && node --test out/test/test/api.test.js`
+- Focused test: `yarn compile && yarn tsc -p tsconfig.test.json && node --test dist/test/test/api.test.js`
 - Package VSIX: `yarn package` (the extension has no runtime dependencies;
   revisit `--no-dependencies` if any are added)
 - Debug: open the repository in VS Code and press `F5` to launch the Extension Development Host.
