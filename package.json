@@ -77,6 +77,15 @@
           "type": "string",
           "default": "DD/MM/YYYY HH:mm:ss",
           "markdownDescription": "Date and time format for usage reset times using [Day.js format tokens](https://day.js.org/docs/en/display/format). Use square brackets for literal text."
+        },
+        "opencodeGoUsageTracker.chartStyle": {
+          "type": "string",
+          "enum": [
+            "ring",
+            "bar"
+          ],
+          "default": "ring",
+          "markdownDescription": "Chart style used to display usage meters."
         }
       }
     }

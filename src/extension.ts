@@ -1,6 +1,7 @@
 import * as vscode from 'vscode';
 import {
 	DEFAULT_RESET_AT_DATE_TIME_FORMAT,
+	DEFAULT_USAGE_CHART_STYLE,
 	UsageViewProvider
 } from './usageViewProvider';
 
@@ -24,7 +25,11 @@ export function activate(context: vscode.ExtensionContext): void {
 					detail: 'The API key stored for this editor will be removed. You can connect it again at any time.'
 				},
 				'Sign Out'
-			)) === 'Sign Out'
+			)) === 'Sign Out',
+		() =>
+			vscode.workspace
+				.getConfiguration('opencodeGoUsageTracker')
+				.get('chartStyle', DEFAULT_USAGE_CHART_STYLE)
 	);
 
 	context.subscriptions.push(
@@ -32,6 +37,11 @@ export function activate(context: vscode.ExtensionContext): void {
 			UsageViewProvider.viewType,
 			provider
 		),
+		vscode.workspace.onDidChangeConfiguration(event => {
+			if (event.affectsConfiguration('opencodeGoUsageTracker')) {
+				provider.updateView();
+			}
+		}),
 		vscode.commands.registerCommand('opencodeGo.configure', async () => {
 			const revision = provider.getCredentialRevision();
 			const token = await vscode.window.showInputBox({

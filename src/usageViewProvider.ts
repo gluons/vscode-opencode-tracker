@@ -6,6 +6,7 @@ import { fetchUsage, Usage, UsageError } from './api';
 
 export const SECRET_KEY = 'opencodeGo.apiKey';
 export const DEFAULT_RESET_AT_DATE_TIME_FORMAT = 'DD/MM/YYYY HH:mm:ss';
+export const DEFAULT_USAGE_CHART_STYLE = 'ring';
 
 export class UsageViewProvider implements vscode.WebviewViewProvider {
 	public static readonly viewType = 'opencodeGoUsage';
@@ -30,7 +31,9 @@ export class UsageViewProvider implements vscode.WebviewViewProvider {
 		private readonly getResetAtDateTimeFormat: () => string = () =>
 			DEFAULT_RESET_AT_DATE_TIME_FORMAT,
 		private readonly confirmSignOut: () => Thenable<boolean> = async () =>
-			true
+			true,
+		private readonly getChartStyle: () => string = () =>
+			DEFAULT_USAGE_CHART_STYLE
 	) {}
 
 	resolveWebviewView(
@@ -117,6 +120,10 @@ export class UsageViewProvider implements vscode.WebviewViewProvider {
 					? error.message
 					: 'An unexpected error occurred while loading usage.';
 		}
+		this.render();
+	}
+
+	updateView(): void {
 		this.render();
 	}
 
@@ -285,6 +292,21 @@ export class UsageViewProvider implements vscode.WebviewViewProvider {
 
 	private renderMeter(
 		index: number,
+		entry: {
+			readonly label: string;
+			readonly meter: Usage['rolling'];
+			readonly from: string;
+			readonly to: string;
+		}
+	): string {
+		if (this.getChartStyle() === 'bar') {
+			return this.renderBarMeter(index, entry);
+		}
+		return this.renderRingMeter(index, entry);
+	}
+
+	private renderRingMeter(
+		index: number,
 		{
 			label,
 			meter,
@@ -342,6 +364,50 @@ export class UsageViewProvider implements vscode.WebviewViewProvider {
           <span class="sr-only">${label}: ${display}% used</span>
           <div class="reset">Resets ${escapeHtml(reset)}</div>
         </div>
+      </article>`;
+	}
+
+	private renderBarMeter(
+		index: number,
+		{
+			label,
+			meter,
+			from,
+			to
+		}: {
+			readonly label: string;
+			readonly meter: Usage['rolling'];
+			readonly from: string;
+			readonly to: string;
+		}
+	): string {
+		const limited = meter.status === 'rate-limited';
+		const percent = clampPercent(meter.percent);
+		const display = formatPercent(percent);
+		const fromColor = limited ? '#f97316' : from;
+		const toColor = limited ? '#ef4444' : to;
+
+		return `
+      <article class="meter bar-meter${limited ? ' limited' : ''}"
+        style="--i:${index}; --from:${fromColor}; --to:${toColor};">
+        <div class="meter-top">
+          <span class="meter-name">${label}</span>
+          ${limited ? '<span class="badge">Rate limited</span>' : ''}
+        </div>
+        <div class="bar-visual">
+          <div class="bar-track" role="progressbar"
+            aria-label="${label} usage"
+            aria-valuemin="0" aria-valuemax="100" aria-valuenow="${percent}"
+            aria-valuetext="${display}% used">
+            <div class="bar-value" data-percent="${percent}"></div>
+          </div>
+          <span class="bar-percent" aria-hidden="true">
+            <span class="count" data-count="${percent}">0</span><span class="gauge-unit">%</span>
+          </span>
+        </div>
+        <div class="reset">Resets ${escapeHtml(
+			dayjs(meter.resetsAt).format(this.getResetAtDateTimeFormat())
+		)}</div>
       </article>`;
 	}
 }

@@ -154,6 +154,41 @@ body {
 		0 0 5px color-mix(in srgb, var(--to, #6366f1) 55%, transparent)
 	);
 }
+.bar-meter {
+	display: block;
+}
+.bar-meter .meter-top {
+	margin-bottom: 12px;
+}
+.bar-visual {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+.bar-track {
+	flex: 1;
+	height: 10px;
+	overflow: hidden;
+	border-radius: 999px;
+	background: rgba(127, 127, 127, 0.22);
+}
+.bar-value {
+	width: 0;
+	height: 100%;
+	border-radius: inherit;
+	background: linear-gradient(90deg, var(--from), var(--to));
+	box-shadow: 0 0 8px color-mix(in srgb, var(--to, #6366f1) 55%, transparent);
+	transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+	transition-delay: calc(var(--i, 0) * 90ms);
+}
+.bar-percent {
+	display: flex;
+	align-items: baseline;
+	gap: 1px;
+	min-width: 38px;
+	justify-content: flex-end;
+	font-variant-numeric: tabular-nums;
+}
 .gauge-label {
 	position: absolute;
 	inset: 0;

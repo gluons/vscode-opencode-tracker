@@ -169,6 +169,44 @@ test('reset times default to DD/MM/YYYY HH:mm:ss', async () => {
 	);
 });
 
+test('chart style defaults to rings and switches to bars without refetching usage', async () => {
+	let chartStyle = 'ring';
+	let usageRequests = 0;
+	const provider = new UsageViewProvider(
+		{
+			async get() {
+				return 'test-key';
+			},
+			async store() {},
+			async delete() {}
+		},
+		async () => {},
+		async () => {
+			usageRequests += 1;
+			return usage;
+		},
+		undefined,
+		undefined,
+		() => chartStyle
+	);
+	const view = createView();
+	resolveView(provider, view.view);
+	await provider.refresh();
+	assert.match(view.webview.html, /class="gauge"/);
+
+	chartStyle = 'bar';
+	provider.updateView();
+	assert.match(view.webview.html, /class="meter bar-meter"/);
+	assert.match(view.webview.html, /class="bar-track" role="progressbar"/);
+	assert.match(view.webview.html, /aria-valuetext="42% used"/);
+	assert.equal(
+		(view.webview.html.match(/class="bar-track"/g) ?? []).length,
+		3
+	);
+	assert.doesNotMatch(view.webview.html, /class="gauge"/);
+	assert.equal(usageRequests, 1);
+});
+
 test('a sign out failure keeps the key and reports the error', async () => {
 	const secrets = {
 		async get() {

@@ -53,3 +53,17 @@ for (const ring of document.querySelectorAll('.ring-value')) {
 		})
 	);
 }
+
+for (const bar of document.querySelectorAll('.bar-value')) {
+	const target = Number(bar.getAttribute('data-percent'));
+	if (!Number.isFinite(target)) continue;
+	if (reduceMotion) {
+		bar.style.width = `${target}%`;
+		continue;
+	}
+	requestAnimationFrame(() =>
+		requestAnimationFrame(() => {
+			bar.style.width = `${target}%`;
+		})
+	);
+}

@@ -46,5 +46,9 @@ time. Use square brackets for literal text. If you previously configured
 configured with the previous token syntax must also be updated (for example,
 replace `dd` and `yyyy` with `DD` and `YYYY`).
 
+Choose the usage chart style with the `opencodeGoUsageTracker.chartStyle`
+setting. It defaults to `ring`, which preserves the existing circular chart;
+set it to `bar` to display horizontal progress bars.
+
 The project uses Yarn 4 with the `node_modules` linker. The package command
 uses npm to include production dependencies in the VSIX.
