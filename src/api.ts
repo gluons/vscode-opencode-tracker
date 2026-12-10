@@ -87,7 +87,8 @@ function parseMeter(value: unknown): Meter {
 
 export async function fetchUsage(
 	token: string,
-	fetchImpl: FetchLike = globalThis.fetch
+	fetchImpl: FetchLike = globalThis.fetch,
+	clientVersion = 'unknown'
 ): Promise<Usage> {
 	if (!token.trim()) {
 		throw new UsageError(
@@ -105,7 +106,7 @@ export async function fetchUsage(
 				headers: {
 					Authorization: `Bearer ${token}`,
 					Accept: 'application/json',
-					'User-Agent': 'vscode-opencode-go-usage/0.1'
+					'User-Agent': `vscode-opencode-go-usage/${clientVersion}`
 				}
 			}
 		);

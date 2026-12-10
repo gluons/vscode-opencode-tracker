@@ -82,15 +82,23 @@ test('handles malformed JSON and network failures', async () => {
 	);
 });
 
-test('fetches usage with bearer authorization', async () => {
+test('fetches usage with bearer authorization and client version', async () => {
 	let authorization = '';
-	const usage = await fetchUsage('secret', async (_input, init) => {
-		authorization = new Headers(init?.headers).get('Authorization') ?? '';
-		return new Response(JSON.stringify(validUsage), {
-			status: 200,
-			headers: { 'Content-Type': 'application/json' }
-		});
-	});
+	let userAgent = '';
+	const usage = await fetchUsage(
+		'secret',
+		async (_input, init) => {
+			const headers = new Headers(init?.headers);
+			authorization = headers.get('Authorization') ?? '';
+			userAgent = headers.get('User-Agent') ?? '';
+			return new Response(JSON.stringify(validUsage), {
+				status: 200,
+				headers: { 'Content-Type': 'application/json' }
+			});
+		},
+		'1.2.3'
+	);
 	assert.equal(authorization, 'Bearer secret');
+	assert.equal(userAgent, 'vscode-opencode-go-usage/1.2.3');
 	assert.equal(usage.rolling.percent, 30);
 });

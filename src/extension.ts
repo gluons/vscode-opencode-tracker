@@ -4,12 +4,18 @@ import {
 	DEFAULT_USAGE_CHART_STYLE,
 	UsageViewProvider
 } from './usageViewProvider';
+import { fetchUsage } from './api';
 
 export function activate(context: vscode.ExtensionContext): void {
 	const provider = new UsageViewProvider(
 		context.secrets,
 		() => vscode.commands.executeCommand('opencodeGo.configure'),
-		undefined,
+		token =>
+			fetchUsage(
+				token,
+				globalThis.fetch,
+				context.extension.packageJSON.version
+			),
 		() =>
 			vscode.workspace
 				.getConfiguration('opencodeGoUsageTracker')
