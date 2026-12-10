@@ -9,6 +9,7 @@
     "type": "git",
     "url": "https://gitlab.com/gluons/vscode-opencode-tracker.git"
   },
+  "icon": "resources/opencode-go-icon.png",
   "packageManager": "yarn@4.19.0",
   "prettier": "@gluons/prettier-config",
   "main": "./out/extension.js",
@@ -34,7 +35,7 @@
         {
           "id": "opencodeGo",
           "title": "OpenCode Go",
-          "icon": "$(pulse)"
+          "icon": "resources/opencode-go-icon-activity.svg"
         }
       ]
     },
@@ -44,7 +45,7 @@
           "id": "opencodeGoUsage",
           "name": "Usage",
           "type": "webview",
-          "icon": "$(pulse)"
+          "icon": "resources/opencode-go-icon-activity.svg"
         }
       ]
     },
