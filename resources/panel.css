@@ -115,6 +115,10 @@ button:focus-visible {
 }
 
 #message {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 10px;
 	margin: 12px 0 0;
 	padding: 18px 14px;
 	border: 1px solid var(--vscode-widget-border, rgba(127, 127, 127, 0.22));
@@ -127,6 +131,38 @@ button:focus-visible {
 	color: var(--vscode-descriptionForeground);
 	text-align: center;
 	line-height: 1.5;
+}
+
+#message[hidden] {
+	display: none;
+}
+
+#message .spinner {
+	display: none;
+	width: 22px;
+	height: 22px;
+	border-radius: 50%;
+	background: conic-gradient(
+		from 90deg,
+		transparent 0 30%,
+		#38bdf8 65%,
+		#818cf8 100%
+	);
+	mask: radial-gradient(
+		farthest-side,
+		transparent calc(100% - 2.5px),
+		#000 calc(100% - 2.5px)
+	);
+	-webkit-mask: radial-gradient(
+		farthest-side,
+		transparent calc(100% - 2.5px),
+		#000 calc(100% - 2.5px)
+	);
+	animation: spin 0.9s linear infinite;
+}
+
+#message.loading .spinner {
+	display: block;
 }
 
 #configure {
@@ -289,6 +325,12 @@ progress::-moz-progress-bar {
 	to {
 		opacity: 1;
 		transform: none;
+	}
+}
+
+@keyframes spin {
+	to {
+		transform: rotate(360deg);
 	}
 }
 

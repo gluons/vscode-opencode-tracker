@@ -19,7 +19,10 @@
 				</div>
 				<button id="refresh" type="button">Refresh</button>
 			</header>
-			<p id="message" role="status" aria-live="polite">Loading usage…</p>
+			<p id="message" class="loading" role="status" aria-live="polite">
+				<span class="spinner" aria-hidden="true"></span>
+				<span>Loading usage…</span>
+			</p>
 			<button id="configure" type="button" hidden>
 				Configure API key
 			</button>

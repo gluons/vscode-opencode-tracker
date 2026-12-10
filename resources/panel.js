@@ -1,5 +1,6 @@
 const vscode = acquireVsCodeApi();
 const message = document.getElementById('message');
+const messageText = message.querySelector('span:last-child');
 const meters = document.getElementById('meters');
 const configure = document.getElementById('configure');
 const template = document.getElementById('meter-template');
@@ -20,13 +21,15 @@ window.addEventListener('message', event => {
 	meters.hidden = state.kind !== 'ready';
 	configure.hidden = state.kind !== 'unconfigured' && state.kind !== 'error';
 	message.hidden = state.kind === 'ready';
+	message.classList.toggle('loading', state.kind === 'loading');
 
-	if (state.kind === 'loading') {
-		message.textContent = 'Loading usage…';
-	} else if (state.kind === 'unconfigured') {
-		message.textContent = 'Connect an OpenCode Go API key to view usage.';
+	if (state.kind === 'loading' || state.kind === 'unconfigured') {
+		messageText.textContent =
+			state.kind === 'loading'
+				? 'Loading usage…'
+				: 'Connect an OpenCode Go API key to view usage.';
 	} else if (state.kind === 'error') {
-		message.textContent = state.message;
+		messageText.textContent = state.message;
 	} else if (state.kind === 'ready') {
 		for (const item of state.meters) {
 			const card = template.content.firstElementChild.cloneNode(true);
