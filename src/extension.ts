@@ -1,12 +1,25 @@
 import * as vscode from 'vscode';
+import { readFileSync } from 'node:fs';
 import {
 	DEFAULT_RESET_AT_DATE_TIME_FORMAT,
 	DEFAULT_USAGE_CHART_STYLE,
+	SECRET_KEY,
 	UsageViewProvider
 } from './usageViewProvider';
 import { fetchUsage } from './api';
+import { UsagePanelProvider } from './statusBar';
 
 export function activate(context: vscode.ExtensionContext): void {
+	const statusBar = vscode.window.createStatusBarItem(
+		'opencodeGo.usage',
+		vscode.StatusBarAlignment.Left
+	);
+	statusBar.name = 'OpenCode Go Usage';
+	statusBar.text = '$(graph)';
+	statusBar.tooltip = 'Show OpenCode Go usage';
+	statusBar.command = 'opencodeGo.showUsage';
+	statusBar.show();
+
 	const provider = new UsageViewProvider(
 		context.secrets,
 		() => vscode.commands.executeCommand('opencodeGo.configure'),
@@ -37,8 +50,42 @@ export function activate(context: vscode.ExtensionContext): void {
 				.getConfiguration('opencodeGoUsageTracker')
 				.get('chartStyle', DEFAULT_USAGE_CHART_STYLE)
 	);
+	const panel = new UsagePanelProvider(
+		context.secrets,
+		token =>
+			fetchUsage(
+				token,
+				globalThis.fetch,
+				context.extension.packageJSON.version
+			),
+		() => vscode.commands.executeCommand('opencodeGo.configure'),
+		() =>
+			vscode.workspace
+				.getConfiguration('opencodeGoUsageTracker')
+				.get(
+					'resetAtDateTimeFormat',
+					DEFAULT_RESET_AT_DATE_TIME_FORMAT
+				),
+		() => {
+			const root = vscode.Uri.joinPath(context.extensionUri, 'resources');
+			return {
+				root,
+				html: readFileSync(
+					vscode.Uri.joinPath(root, 'panel.html').fsPath,
+					'utf8'
+				),
+				css: vscode.Uri.joinPath(root, 'panel.css'),
+				script: vscode.Uri.joinPath(root, 'panel.js')
+			};
+		}
+	);
 
 	context.subscriptions.push(
+		statusBar,
+		vscode.window.registerWebviewViewProvider(
+			UsagePanelProvider.viewType,
+			panel
+		),
 		vscode.window.registerWebviewViewProvider(
 			UsageViewProvider.viewType,
 			provider
@@ -46,6 +93,12 @@ export function activate(context: vscode.ExtensionContext): void {
 		vscode.workspace.onDidChangeConfiguration(event => {
 			if (event.affectsConfiguration('opencodeGoUsageTracker')) {
 				provider.updateView();
+				panel.updateView();
+			}
+		}),
+		context.secrets.onDidChange(event => {
+			if (event.key === SECRET_KEY) {
+				void panel.refresh();
 			}
 		}),
 		vscode.commands.registerCommand('opencodeGo.configure', async () => {
@@ -83,6 +136,11 @@ export function activate(context: vscode.ExtensionContext): void {
 		}),
 		vscode.commands.registerCommand('opencodeGo.refresh', () =>
 			provider.refresh()
+		),
+		vscode.commands.registerCommand('opencodeGo.showUsage', () =>
+			vscode.commands.executeCommand(
+				`${UsagePanelProvider.viewType}.focus`
+			)
 		)
 	);
 }

@@ -13,6 +13,9 @@
   "packageManager": "yarn@4.19.0",
   "prettier": "@gluons/prettier-config",
   "main": "./dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
   "engines": {
     "node": ">=20",
     "vscode": "^1.96.0"
@@ -37,6 +40,13 @@
           "title": "OpenCode Go",
           "icon": "resources/opencode-go-icon-activity.svg"
         }
+      ],
+      "panel": [
+        {
+          "id": "opencodeGoPanel",
+          "title": "OpenCode Go",
+          "icon": "resources/opencode-go-icon-activity.svg"
+        }
       ]
     },
     "views": {
@@ -46,6 +56,13 @@
           "name": "Usage",
           "type": "webview",
           "icon": "resources/opencode-go-icon-activity.svg"
+        }
+      ],
+      "opencodeGoPanel": [
+        {
+          "id": "opencodeGoUsagePanel",
+          "name": "Usage",
+          "type": "webview"
         }
       ]
     },

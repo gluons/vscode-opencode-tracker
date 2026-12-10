@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta
+			http-equiv="Content-Security-Policy"
+			content="default-src 'none'; style-src {{CSP_SOURCE}}; script-src {{CSP_SOURCE}};"
+		/>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="stylesheet" href="{{CSS_URI}}" />
+		<title>OpenCode Go usage</title>
+	</head>
+	<body>
+		<main>
+			<header>
+				<div>
+					<h1>OpenCode Go usage</h1>
+					<p class="subtitle">Your subscription limits</p>
+				</div>
+				<button id="refresh" type="button">Refresh</button>
+			</header>
+			<p id="message" role="status" aria-live="polite">Loading usage…</p>
+			<button id="configure" type="button" hidden>
+				Configure API key
+			</button>
+			<section id="meters" aria-label="Usage limits" hidden></section>
+		</main>
+		<template id="meter-template">
+			<article class="meter">
+				<div class="meter-heading">
+					<h2></h2>
+					<span class="badge" hidden>Rate limited</span>
+				</div>
+				<p class="amount"><strong></strong><span> used</span></p>
+				<progress max="100"></progress>
+				<p class="reset"></p>
+			</article>
+		</template>
+		<script src="{{SCRIPT_URI}}"></script>
+	</body>
+</html>
