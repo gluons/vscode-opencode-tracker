@@ -21,13 +21,13 @@
     "vscode": "^1.96.0"
   },
   "scripts": {
-    "clean": "rm -rf dist",
+    "clean": "rm -rf dist out",
     "compile": "yarn clean && tsc -p ./",
     "watch": "tsc -watch -p ./",
     "format": "prettier --write '**/*.{ts,json,jsonc}' 'resources/**/*.{html,css,js}' '.vscode/**/*.{json,jsonc}'",
     "format:check": "prettier --check '**/*.{ts,json,jsonc}' 'resources/**/*.{html,css,js}' '.vscode/**/*.{json,jsonc}'",
     "test": "yarn compile && tsc -p tsconfig.test.json && node --test dist/test/test/*.test.js",
-    "package": "yarn compile && vsce package --no-yarn"
+    "package": "yarn compile && mkdir -p out && vsce package --no-yarn --out out/"
   },
   "categories": [
     "Other"
@@ -54,7 +54,7 @@
         "description": "OpenCode Go",
         "default": {
           "fontPath": "resources/opencode-go-icons.woff",
-          "fontCharacter": "\ue000"
+          "fontCharacter": ""
         }
       }
     },

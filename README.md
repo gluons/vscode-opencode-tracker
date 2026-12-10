@@ -36,6 +36,8 @@ yarn test
 yarn package
 ```
 
+The generated `.vsix` file is written to the `out/` directory.
+
 The API key is stored in VS Code SecretStorage. It is never written to source files or ordinary settings.
 Select **Sign out** in the usage view to remove the stored key from this
 extension. A confirmation dialog appears before the key is removed. This does
