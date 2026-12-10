@@ -2,9 +2,10 @@
 
 ## Project
 
-This repository is intended for a VS Code extension that displays OpenCode Go
-usage in a panel on the left sidebar. Use TypeScript for implementation and
-Yarn 4 with the `node_modules` linker for dependency management.
+This repository contains a VS Code extension that displays OpenCode Go usage in
+the left sidebar and a separate panel opened from the status bar. Use
+TypeScript for implementation and Yarn 4 with the `node_modules` linker for
+dependency management.
 
 ## OpenCode Go usage API
 
@@ -28,10 +29,24 @@ Yarn 4 with the `node_modules` linker for dependency management.
 - Keep the usage display in the left sidebar and follow VS Code's contribution
   and accessibility conventions. Ensure loading, empty, and error states are
   understandable.
+- The right-aligned status bar icon opens the separate `opencodeGoUsagePanel`
+  view via `opencodeGo.showUsage`; it does not open a Quick Pick or editor tab.
+  The icon uses the `opencode-go` font contribution in `package.json`.
+- Keep the panel's bar-chart design consistent with the sidebar, while
+  preserving their separate views and behavior. The sidebar chart style is
+  configurable; the panel always displays bars.
 - Keep the webview UI in the `resources/` files (`usage.html`, `usage.css`,
   `usage.js`) rather than inline template strings. `UsageViewProvider` loads
   them and fills the `{{BODY}}`, `{{PILL}}`, `{{SIGN_OUT}}`, `{{STYLES}}`, and
   `{{CSP_SOURCE}}` placeholders when building the webview HTML.
+- The panel uses `resources/panel.html`, `panel.css`, and `panel.js`.
+  `UsagePanelProvider` in `src/statusBar.ts` supplies the `{{CSP_SOURCE}}`,
+  `{{CSS_URI}}`, and `{{SCRIPT_URI}}` placeholders and sends display state to
+  the webview. Keep API keys out of webview messages.
+- The panel refreshes when opened, made visible, or when the stored key
+  changes; its Refresh button also requests fresh usage. Preserve request
+  generation checks so superseded requests cannot restore stale data after
+  sign-out or disposal.
 - Accept the user's OpenCode Go API key through a masked input and store it
   using VS Code's secret storage, not source files, ordinary settings, logs,
   or webview content. Never commit credentials or include them in diagnostics.
@@ -47,12 +62,12 @@ Yarn 4 with the `node_modules` linker for dependency management.
 - Install dependencies: `yarn install --immutable`
 - Development build: `yarn watch`
 - Compile: `yarn compile`
-- Format TypeScript and JSON: `yarn format`
-- Check TypeScript and JSON formatting: `yarn format:check`
+- Format TypeScript, JSON, and webview resources: `yarn format`
+- Check formatting: `yarn format:check`
 - Unit tests: `yarn test`
 - Focused test: `yarn compile && yarn tsc -p tsconfig.test.json && node --test dist/test/test/api.test.js`
-- Package VSIX: `yarn package` (the extension has no runtime dependencies;
-  revisit `--no-dependencies` if any are added)
+- Package VSIX: `yarn package` (production dependencies, including `dayjs`,
+  must be included)
 - Debug: open the repository in VS Code and press `F5` to launch the Extension Development Host.
 - TypeScript 7 (native) has no `lib/tsserver.js`, so do not set `js/ts.tsdk.path`
   to `node_modules/typescript/lib`. Install the TypeScript (Native Preview)
