@@ -12,7 +12,7 @@ import { UsagePanelProvider } from './statusBar';
 export function activate(context: vscode.ExtensionContext): void {
 	const statusBar = vscode.window.createStatusBarItem(
 		'opencodeGo.usage',
-		vscode.StatusBarAlignment.Left
+		vscode.StatusBarAlignment.Right
 	);
 	statusBar.name = 'OpenCode Go Usage';
 	statusBar.text = '$(graph)';
