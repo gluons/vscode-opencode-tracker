@@ -31,7 +31,16 @@ dependency management.
   understandable.
 - The right-aligned status bar icon opens the separate `opencodeGoUsagePanel`
   view via `opencodeGo.showUsage`; it does not open a Quick Pick or editor tab.
-  The icon uses the `opencode-go` font contribution in `package.json`.
+  The icon uses the `opencode-go` product icon contribution in `package.json`,
+  backed by `resources/opencode-go-icons.woff` at character `U+E000`. Keep the
+  glyph visually based on `resources/opencode-go-icon-activity.svg`; a stock
+  Codicon or regular Unicode character will not match the extension icon.
+- The status bar font must behave like a Codicon: preserve the 300-unit em,
+  300-unit ascent, zero descent, 300-unit advance, and centered glyph bounds.
+  The current glyph occupies 282 × 282 units at `(9, 9)–(291, 291)` with a
+  9-unit left side bearing. Preserve these metrics when regenerating the WOFF;
+  matching the SVG shape without matching font metrics causes vertical or
+  horizontal misalignment in the status bar.
 - Keep the panel's bar-chart design consistent with the sidebar, while
   preserving their separate views and behavior. The sidebar chart style is
   configurable; the panel always displays bars.
@@ -67,7 +76,9 @@ dependency management.
 - Unit tests: `yarn test`
 - Focused test: `yarn compile && yarn tsc -p tsconfig.test.json && node --test dist/test/test/api.test.js`
 - Package VSIX: `yarn package` (production dependencies, including `dayjs`,
-  must be included)
+  must be included). When changing contributed icons, verify the WOFF is listed
+  under `extension/resources/` in the VSIX output before considering the
+  package complete.
 - Debug: open the repository in VS Code and press `F5` to launch the Extension Development Host.
 - TypeScript 7 (native) has no `lib/tsserver.js`, so do not set `js/ts.tsdk.path`
   to `node_modules/typescript/lib`. Install the TypeScript (Native Preview)
