@@ -49,6 +49,15 @@
         }
       ]
     },
+    "icons": {
+      "opencode-go": {
+        "description": "OpenCode Go",
+        "default": {
+          "fontPath": "resources/opencode-go-icons.woff",
+          "fontCharacter": "\ue000"
+        }
+      }
+    },
     "views": {
       "opencodeGo": [
         {

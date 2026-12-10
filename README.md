@@ -1,7 +1,7 @@
 # OpenCode Go Usage Tracker
 
 A VS Code extension that shows OpenCode Go usage in the left sidebar.
-Click the graph icon in the status bar to open usage in the panel, with bar
+Click the OpenCode Go icon in the status bar to open usage in the panel, with bar
 charts for the 5-hour, weekly, and monthly limits. Use **Refresh** in the
 panel to update the figures.
 
