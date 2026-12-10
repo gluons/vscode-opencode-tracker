@@ -1,11 +1,12 @@
 const vscode = acquireVsCodeApi();
+const refresh = document.getElementById('refresh');
 const message = document.getElementById('message');
 const messageText = message.querySelector('span:last-child');
 const meters = document.getElementById('meters');
 const configure = document.getElementById('configure');
 const template = document.getElementById('meter-template');
 
-document.getElementById('refresh').addEventListener('click', () => {
+refresh.addEventListener('click', () => {
 	vscode.postMessage({ command: 'refresh' });
 });
 configure.addEventListener('click', () => {
@@ -22,6 +23,7 @@ window.addEventListener('message', event => {
 	configure.hidden = state.kind !== 'unconfigured' && state.kind !== 'error';
 	message.hidden = state.kind === 'ready';
 	message.classList.toggle('loading', state.kind === 'loading');
+	refresh.disabled = state.kind === 'loading';
 
 	if (state.kind === 'loading' || state.kind === 'unconfigured') {
 		messageText.textContent =
