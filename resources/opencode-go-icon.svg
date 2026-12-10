@@ -1,15 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <defs>
-    <linearGradient id="frame" x1="18" y1="10" x2="110" y2="118" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#F7F8FA"/>
-      <stop offset="1" stop-color="#BFC5CE"/>
-    </linearGradient>
-  </defs>
-  <rect width="128" height="128" rx="28" fill="#17181C"/>
-  <path d="M24 24h80v80H24V24Zm16 16v48h48V40H40Z" fill="url(#frame)" fill-rule="evenodd"/>
-  <path d="M40 64a24 24 0 0 1 24-24" fill="none" stroke="#6EA6FF" stroke-width="8" stroke-linecap="round"/>
-  <path d="M64 88a24 24 0 0 0 24-24" fill="none" stroke="#64D7A5" stroke-width="8" stroke-linecap="round"/>
-  <circle cx="64" cy="64" r="8" fill="#17181C" stroke="#F7F8FA" stroke-width="4"/>
-  <circle cx="88" cy="64" r="4" fill="#64D7A5"/>
-  <circle cx="40" cy="64" r="4" fill="#6EA6FF"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 24 24">
+  <rect width="24" height="24" rx="5.25" fill="#17181C"/>
+  <path d="M4 4h16v16H4V4Zm3 3v10h10V7H7Z" fill="#F7F8FA" fill-rule="evenodd"/>
+  <path d="M8 12h2v4H8zm3-2h2v6h-2zm3-2h2v8h-2z" fill="#F7F8FA"/>
 </svg>
