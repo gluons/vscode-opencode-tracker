@@ -3,7 +3,7 @@
   "displayName": "OpenCode Go Usage Tracker",
   "description": "Display OpenCode Go usage in the VS Code sidebar.",
   "version": "0.0.1",
-  "publisher": "saran-tanpituckpong",
+  "publisher": "gluons",
   "license": "Unlicense",
   "repository": {
     "type": "git",
