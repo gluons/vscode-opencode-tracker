@@ -71,7 +71,8 @@
         {
           "id": "opencodeGoUsagePanel",
           "name": "Usage",
-          "type": "webview"
+          "type": "webview",
+          "icon": "resources/opencode-go-icon-activity.svg"
         }
       ]
     },
