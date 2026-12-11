@@ -2,7 +2,7 @@
   "name": "opencode-go-usage-tracker",
   "displayName": "OpenCode Go Usage Tracker",
   "description": "Display OpenCode Go usage in the VS Code sidebar.",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "publisher": "gluons",
   "license": "Unlicense",
   "repository": {
