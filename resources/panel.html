@@ -38,12 +38,75 @@
 			</header>
 			<p id="message" class="loading" role="status" aria-live="polite">
 				<span class="spinner" aria-hidden="true"></span>
+				<span class="error-icon" aria-hidden="true">
+					<svg
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="1.8"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+					>
+						<path d="M12 3.5 21 20H3z"></path>
+						<path d="M12 9.5v4.5"></path>
+						<path d="M12 17h.01"></path>
+					</svg>
+				</span>
 				<span>Loading usage…</span>
 			</p>
-			<button id="configure" type="button" hidden>
-				Configure API key
-			</button>
+			<div class="actions">
+				<button id="configure" type="button" hidden>
+					Configure API key
+				</button>
+				<button
+					id="signOut"
+					class="secondary danger"
+					type="button"
+					hidden
+				>
+					<svg
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="1.8"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						aria-hidden="true"
+					>
+						<path d="M10 17l5-5-5-5"></path>
+						<path d="M15 12H3"></path>
+						<path
+							d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"
+						></path>
+					</svg>
+					Sign out
+				</button>
+			</div>
 			<section id="meters" aria-label="Usage limits" hidden></section>
+			<div id="ready-actions" class="actions" hidden>
+				<button
+					id="ready-signOut"
+					class="secondary danger"
+					type="button"
+				>
+					<svg
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="1.8"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						aria-hidden="true"
+					>
+						<path d="M10 17l5-5-5-5"></path>
+						<path d="M15 12H3"></path>
+						<path
+							d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"
+						></path>
+					</svg>
+					Sign out
+				</button>
+			</div>
 		</main>
 		<template id="meter-template">
 			<article class="meter">

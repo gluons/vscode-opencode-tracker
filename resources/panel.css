@@ -245,10 +245,92 @@ button:focus-visible {
 	display: block;
 }
 
+#message .error-icon {
+	display: none;
+	width: 22px;
+	height: 22px;
+	color: var(--vscode-errorForeground, #f14c4c);
+}
+
+#message .error-icon svg {
+	width: 100%;
+	height: 100%;
+}
+
+#message.error {
+	border-color: rgba(239, 68, 68, 0.4);
+	background: linear-gradient(
+		160deg,
+		rgba(239, 68, 68, 0.12),
+		rgba(239, 68, 68, 0.03)
+	);
+	color: var(--vscode-errorForeground, #f14c4c);
+}
+
+#message.error .error-icon {
+	display: block;
+}
+
 #configure {
-	margin-top: 10px;
 	background: var(--vscode-button-background);
 	color: var(--vscode-button-foreground);
+}
+
+.actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 10px;
+}
+
+.actions button {
+	margin: 0;
+}
+
+.actions button.secondary {
+	background: var(--vscode-button-secondaryBackground);
+	color: var(--vscode-button-secondaryForeground);
+}
+
+.actions button.secondary:hover {
+	background: var(
+		--vscode-button-secondaryHoverBackground,
+		var(--vscode-button-secondaryBackground)
+	);
+}
+
+.actions button.danger:not([hidden]) {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	border: 1px solid
+		color-mix(
+			in srgb,
+			var(--vscode-errorForeground, #f14c4c) 45%,
+			transparent
+		);
+	color: var(--vscode-errorForeground, #f14c4c);
+	background: color-mix(
+		in srgb,
+		var(--vscode-errorForeground, #f14c4c) 8%,
+		transparent
+	);
+}
+
+.actions button.danger svg {
+	width: 14px;
+	height: 14px;
+}
+
+.actions button.danger:hover {
+	border-color: var(--vscode-errorForeground, #f14c4c);
+	color: var(--vscode-editor-background, #1e1e1e);
+	background: var(--vscode-errorForeground, #f14c4c);
+	box-shadow: 0 6px 18px rgba(239, 68, 68, 0.3);
+}
+
+#ready-actions[hidden] {
+	display: none;
 }
 
 #configure:hover {

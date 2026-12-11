@@ -6,8 +6,8 @@ import { SECRET_KEY } from './usageViewProvider';
 type PanelState =
 	| { kind: 'loading' }
 	| { kind: 'unconfigured' }
-	| { kind: 'error'; message: string }
-	| { kind: 'ready'; usage: Usage };
+	| { kind: 'error'; message: string; hasKey: boolean }
+	| { kind: 'ready'; usage: Usage; hasKey: true };
 
 export interface PanelAssets {
 	html: string;
@@ -26,6 +26,7 @@ export class UsagePanelProvider implements vscode.WebviewViewProvider {
 		private readonly secrets: Pick<vscode.SecretStorage, 'get'>,
 		private readonly loadUsage: (token: string) => Promise<Usage>,
 		private readonly configure: () => Thenable<unknown>,
+		private readonly signOut: () => Thenable<unknown>,
 		private readonly getResetFormat: () => string,
 		private readonly getAssets: () => PanelAssets
 	) {}
@@ -63,6 +64,8 @@ export class UsagePanelProvider implements vscode.WebviewViewProvider {
 					void this.refresh();
 				} else if (message.command === 'configure') {
 					void this.configure();
+				} else if (message.command === 'signOut') {
+					void this.signOut();
 				}
 			}
 		);
@@ -89,6 +92,7 @@ export class UsagePanelProvider implements vscode.WebviewViewProvider {
 		const generation = ++this.generation;
 		this.state = { kind: 'loading' };
 		this.render();
+		let hasKey = false;
 		try {
 			const token = await this.secrets.get(SECRET_KEY);
 			if (generation !== this.generation) {
@@ -97,11 +101,12 @@ export class UsagePanelProvider implements vscode.WebviewViewProvider {
 			if (!token) {
 				this.state = { kind: 'unconfigured' };
 			} else {
+				hasKey = true;
 				const usage = await this.loadUsage(token);
 				if (generation !== this.generation) {
 					return;
 				}
-				this.state = { kind: 'ready', usage };
+				this.state = { kind: 'ready', usage, hasKey: true };
 			}
 		} catch (error) {
 			if (generation !== this.generation) {
@@ -109,6 +114,7 @@ export class UsagePanelProvider implements vscode.WebviewViewProvider {
 			}
 			this.state = {
 				kind: 'error',
+				hasKey,
 				message:
 					error instanceof UsageError
 						? error.message
@@ -130,6 +136,7 @@ export class UsagePanelProvider implements vscode.WebviewViewProvider {
 			this.state.kind === 'ready'
 				? {
 						kind: 'ready',
+						hasKey: true,
 						meters: (
 							[
 								['5-hour limit', this.state.usage.rolling],

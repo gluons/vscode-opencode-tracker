@@ -94,24 +94,49 @@ const assets: PanelAssets = {
 
 test('panel refresh is disabled without a key and enabled after configuration', () => {
 	let onMessage: ((event: { data: unknown }) => void) | undefined;
-	const refresh = { disabled: true, addEventListener() {} };
+	const sent: unknown[] = [];
+	const button = () => {
+		const listeners: Record<string, () => void> = {};
+		return {
+			hidden: true,
+			disabled: true,
+			addEventListener(type: string, listener: () => void) {
+				listeners[type] = listener;
+			},
+			click() {
+				listeners.click?.();
+			}
+		};
+	};
+	const refresh = button();
+	const signOut = button();
+	const readySignOut = button();
+	const readyActions = { hidden: true };
 	const messageText = { textContent: '' };
 	const message = {
 		hidden: false,
 		querySelector: () => messageText,
-		classList: { toggle() {} }
+		classList: { toggle() {} },
+		setAttribute() {}
 	};
 	const elements: Record<string, object> = {
 		refresh,
+		signOut,
+		'ready-signOut': readySignOut,
+		'ready-actions': readyActions,
 		message,
 		meters: { hidden: true, replaceChildren() {} },
-		configure: { hidden: true, addEventListener() {} },
+		configure: button(),
 		'meter-template': {}
 	};
 	runInNewContext(
 		readFileSync(join(process.cwd(), 'resources', 'panel.js'), 'utf8'),
 		{
-			acquireVsCodeApi: () => ({ postMessage() {} }),
+			acquireVsCodeApi: () => ({
+				postMessage(message: unknown) {
+					sent.push(message);
+				}
+			}),
 			document: { getElementById: (id: string) => elements[id] },
 			window: {
 				addEventListener(
@@ -136,8 +161,33 @@ test('panel refresh is disabled without a key and enabled after configuration', 
 		update(kind);
 		assert.equal(refresh.disabled, false, kind);
 	}
+	update('error');
+	assert.equal(
+		signOut.hidden,
+		true,
+		'unknown key state should not offer sign out'
+	);
+	update('error');
+	onMessage?.({
+		data: {
+			type: 'state',
+			state: {
+				kind: 'error',
+				hasKey: true,
+				message: 'The API key is invalid.'
+			}
+		}
+	});
+	assert.equal(signOut.hidden, false);
+	signOut.click();
+	assert.equal((sent.at(-1) as { command: string }).command, 'signOut');
+	update('ready');
+	assert.equal(readyActions.hidden, false);
+	readySignOut.click();
+	assert.equal((sent.at(-1) as { command: string }).command, 'signOut');
 	update('unconfigured');
 	assert.equal(refresh.disabled, true);
+	assert.equal(signOut.hidden, true);
 });
 
 test('panel shows all usage meters, reset times and rate limit', async () => {
@@ -156,6 +206,7 @@ test('panel shows all usage meters, reset times and rate limit', async () => {
 		async () => {
 			configured += 1;
 		},
+		async () => {},
 		() => 'YYYY',
 		() => assets
 	);
@@ -168,6 +219,7 @@ test('panel shows all usage meters, reset times and rate limit', async () => {
 		type: 'state',
 		state: {
 			kind: 'ready',
+			hasKey: true,
 			meters: [
 				{
 					label: '5-hour limit',
@@ -197,6 +249,7 @@ test('panel shows all usage meters, reset times and rate limit', async () => {
 
 test('panel reports missing credentials and API failures without usage', async () => {
 	let key: string | undefined;
+	let signedOut = 0;
 	let failure: Error = new UsageError(
 		'unauthorized',
 		'The API key is invalid.'
@@ -211,6 +264,9 @@ test('panel reports missing credentials and API failures without usage', async (
 			throw failure;
 		},
 		async () => {},
+		async () => {
+			signedOut += 1;
+		},
 		() => 'YYYY',
 		() => assets
 	);
@@ -236,6 +292,7 @@ test('panel reports missing credentials and API failures without usage', async (
 			type: 'state',
 			state: {
 				kind: 'error',
+				hasKey: true,
 				message:
 					error instanceof UsageError
 						? error.message
@@ -243,6 +300,8 @@ test('panel reports missing credentials and API failures without usage', async (
 			}
 		});
 	}
+	view.send({ command: 'signOut' });
+	assert.equal(signedOut, 1);
 });
 
 test('panel ignores requests superseded by sign-out or disposal', async () => {
@@ -265,6 +324,7 @@ test('panel ignores requests superseded by sign-out or disposal', async () => {
 			started?.();
 			return pending;
 		},
+		async () => {},
 		async () => {},
 		() => 'YYYY',
 		() => assets

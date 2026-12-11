@@ -4,6 +4,9 @@ const message = document.getElementById('message');
 const messageText = message.querySelector('span:last-child');
 const meters = document.getElementById('meters');
 const configure = document.getElementById('configure');
+const signOut = document.getElementById('signOut');
+const readySignOut = document.getElementById('ready-signOut');
+const readyActions = document.getElementById('ready-actions');
 const template = document.getElementById('meter-template');
 
 refresh.addEventListener('click', () => {
@@ -12,6 +15,9 @@ refresh.addEventListener('click', () => {
 configure.addEventListener('click', () => {
 	vscode.postMessage({ command: 'configure' });
 });
+const requestSignOut = () => vscode.postMessage({ command: 'signOut' });
+signOut.addEventListener('click', requestSignOut);
+readySignOut.addEventListener('click', requestSignOut);
 
 window.addEventListener('message', event => {
 	if (event.data.type !== 'state') {
@@ -23,8 +29,12 @@ window.addEventListener('message', event => {
 	configure.hidden = state.kind !== 'unconfigured' && state.kind !== 'error';
 	message.hidden = state.kind === 'ready';
 	message.classList.toggle('loading', state.kind === 'loading');
+	message.classList.toggle('error', state.kind === 'error');
+	message.setAttribute('role', state.kind === 'error' ? 'alert' : 'status');
 	refresh.disabled =
 		state.kind === 'loading' || state.kind === 'unconfigured';
+	signOut.hidden = state.kind !== 'error' || !state.hasKey;
+	readyActions.hidden = state.kind !== 'ready';
 
 	if (state.kind === 'loading' || state.kind === 'unconfigured') {
 		messageText.textContent =

@@ -59,6 +59,7 @@ export function activate(context: vscode.ExtensionContext): void {
 				context.extension.packageJSON.version
 			),
 		() => vscode.commands.executeCommand('opencodeGo.configure'),
+		() => provider.requestSignOut(),
 		() =>
 			vscode.workspace
 				.getConfiguration('opencodeGoUsageTracker')
