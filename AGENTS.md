@@ -29,8 +29,8 @@ dependency management.
 - Keep the usage display in the left sidebar and follow VS Code's contribution
   and accessibility conventions. Ensure loading, empty, and error states are
   understandable.
-- The right-aligned status bar icon opens the separate `opencodeGoUsagePanel`
-  view via `opencodeGo.showUsage`; it does not open a Quick Pick or editor tab.
+- The right-aligned status bar icon opens the separate `opencodeGoTrackerUsagePanel`
+  view via `opencodeGoTracker.showUsage`; it does not open a Quick Pick or editor tab.
   The icon uses the `opencode-go` product icon contribution in `package.json`,
   backed by `resources/opencode-go-icons.woff` at character `U+E000`. Keep the
   glyph visually based on `resources/opencode-go-icon-activity.svg`; a stock

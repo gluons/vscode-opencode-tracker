@@ -4,12 +4,12 @@ import type * as vscode from 'vscode';
 import dayjs from 'dayjs';
 import { fetchUsage, Usage, UsageError } from './api';
 
-export const SECRET_KEY = 'opencodeGo.apiKey';
+export const SECRET_KEY = 'opencodeGoTracker.apiKey';
 export const DEFAULT_RESET_AT_DATE_TIME_FORMAT = 'DD/MM/YYYY HH:mm:ss';
 export const DEFAULT_USAGE_CHART_STYLE = 'ring';
 
 export class UsageViewProvider implements vscode.WebviewViewProvider {
-	public static readonly viewType = 'opencodeGoUsage';
+	public static readonly viewType = 'opencodeGoTrackerUsage';
 	private view?: vscode.WebviewView;
 	private state: 'loading' | 'unconfigured' | 'ready' | 'error' = 'loading';
 	private usage?: Usage;

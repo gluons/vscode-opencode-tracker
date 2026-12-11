@@ -28,9 +28,9 @@ Usage is always shown as **used**, not remaining.
 1. Install the extension, for example from the Marketplace or from a packaged
    VSIX:
 
-   ```sh
-   code --install-extension out/opencode-go-usage-tracker-<version>.vsix
-   ```
+    ```sh
+    code --install-extension out/opencode-go-usage-tracker-<version>.vsix
+    ```
 
 2. Connect an API key with **OpenCode Go Usage Tracker: Configure API Key** from the
    Command Palette, or the **Configure API key** button in the sidebar or panel.
@@ -51,19 +51,19 @@ limits.
 | `OpenCode Go Usage Tracker: Configure API Key` | Prompt for a masked API key and store it securely. |
 | `OpenCode Go Usage Tracker: Refresh Usage`     | Reload usage in the sidebar view.                  |
 
-The status bar icon calls `opencodeGo.showUsage`, which focuses the
+The status bar icon calls `opencodeGoTracker.showUsage`, which focuses the
 **Usage (Panel)** view; that command is not contributed to the Command Palette, and it
 does not open a Quick Pick or an editor tab. The view focus commands VS Code
-generates (`opencodeGoUsage.focus` and `opencodeGoUsagePanel.focus`) appear in
+generates (`opencodeGoTrackerUsage.focus` and `opencodeGoTrackerUsagePanel.focus`) appear in
 the Command Palette as `Focus on Usage (Sidebar) View` and
 `Focus on Usage (Panel) View`.
 
 ## Settings
 
-| Setting                                        | Default               | Description                                                                                                                    |
-| ---------------------------------------------- | --------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| `opencodeGoUsageTracker.chartStyle`            | `ring`                | Chart style for the sidebar view. `bar` shows horizontal progress bars. The status bar panel always uses bars.                 |
-| `opencodeGoUsageTracker.resetAtDateTimeFormat` | `DD/MM/YYYY HH:mm:ss` | Format for reset times, using [Day.js format tokens](https://day.js.org/docs/en/display/format) in local time. Square brackets escape literal text. |
+| Setting                                   | Default               | Description                                                                                                                                         |
+| ----------------------------------------- | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `opencodeGoTracker.chartStyle`            | `ring`                | Chart style for the sidebar view. `bar` shows horizontal progress bars. The status bar panel always uses bars.                                      |
+| `opencodeGoTracker.resetAtDateTimeFormat` | `DD/MM/YYYY HH:mm:ss` | Format for reset times, using [Day.js format tokens](https://day.js.org/docs/en/display/format) in local time. Square brackets escape literal text. |
 
 Changes to these settings apply immediately to both views.
 

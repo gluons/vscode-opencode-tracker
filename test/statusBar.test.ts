@@ -43,7 +43,7 @@ function createView() {
 		webview,
 		view: {
 			webview,
-			viewType: 'opencodeGoUsagePanel',
+			viewType: 'opencodeGoTrackerUsagePanel',
 			visible: true,
 			show() {},
 			onDidChangeVisibility() {

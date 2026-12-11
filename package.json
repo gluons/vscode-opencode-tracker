@@ -36,14 +36,14 @@
     "viewsContainers": {
       "activitybar": [
         {
-          "id": "opencodeGo",
+          "id": "opencodeGoTracker",
           "title": "OpenCode Go Usage Tracker",
           "icon": "resources/opencode-go-icon-activity.svg"
         }
       ],
       "panel": [
         {
-          "id": "opencodeGoPanel",
+          "id": "opencodeGoTrackerPanel",
           "title": "OpenCode Go Usage Tracker",
           "icon": "resources/opencode-go-icon-activity.svg"
         }
@@ -59,17 +59,17 @@
       }
     },
     "views": {
-      "opencodeGo": [
+      "opencodeGoTracker": [
         {
-          "id": "opencodeGoUsage",
+          "id": "opencodeGoTrackerUsage",
           "name": "Usage (Sidebar)",
           "type": "webview",
           "icon": "resources/opencode-go-icon-activity.svg"
         }
       ],
-      "opencodeGoPanel": [
+      "opencodeGoTrackerPanel": [
         {
-          "id": "opencodeGoUsagePanel",
+          "id": "opencodeGoTrackerUsagePanel",
           "name": "Usage (Panel)",
           "type": "webview",
           "icon": "resources/opencode-go-icon-activity.svg"
@@ -78,12 +78,12 @@
     },
     "commands": [
       {
-        "command": "opencodeGo.configure",
+        "command": "opencodeGoTracker.configure",
         "title": "Configure API Key",
         "category": "OpenCode Go Usage Tracker"
       },
       {
-        "command": "opencodeGo.refresh",
+        "command": "opencodeGoTracker.refresh",
         "title": "Refresh Usage",
         "category": "OpenCode Go Usage Tracker",
         "icon": "$(refresh)"
@@ -92,8 +92,8 @@
     "menus": {
       "view/title": [
         {
-          "command": "opencodeGo.refresh",
-          "when": "view == opencodeGoUsage",
+          "command": "opencodeGoTracker.refresh",
+          "when": "view == opencodeGoTrackerUsage",
           "group": "navigation"
         }
       ]
@@ -101,12 +101,12 @@
     "configuration": {
       "title": "OpenCode Go Usage Tracker",
       "properties": {
-        "opencodeGoUsageTracker.resetAtDateTimeFormat": {
+        "opencodeGoTracker.resetAtDateTimeFormat": {
           "type": "string",
           "default": "DD/MM/YYYY HH:mm:ss",
           "markdownDescription": "Date and time format for usage reset times using [Day.js format tokens](https://day.js.org/docs/en/display/format). Use square brackets for literal text."
         },
-        "opencodeGoUsageTracker.chartStyle": {
+        "opencodeGoTracker.chartStyle": {
           "type": "string",
           "enum": [
             "ring",

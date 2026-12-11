@@ -17,7 +17,7 @@ export interface PanelAssets {
 }
 
 export class UsagePanelProvider implements vscode.WebviewViewProvider {
-	static readonly viewType = 'opencodeGoUsagePanel';
+	static readonly viewType = 'opencodeGoTrackerUsagePanel';
 	private view?: vscode.WebviewView;
 	private state: PanelState = { kind: 'loading' };
 	private generation = 0;

@@ -11,18 +11,18 @@ import { UsagePanelProvider } from './statusBar';
 
 export function activate(context: vscode.ExtensionContext): void {
 	const statusBar = vscode.window.createStatusBarItem(
-		'opencodeGo.usage',
+		'opencodeGoTracker.usage',
 		vscode.StatusBarAlignment.Right
 	);
 	statusBar.name = 'OpenCode Go Usage Tracker';
 	statusBar.text = '$(opencode-go)';
 	statusBar.tooltip = 'Show OpenCode Go usage';
-	statusBar.command = 'opencodeGo.showUsage';
+	statusBar.command = 'opencodeGoTracker.showUsage';
 	statusBar.show();
 
 	const provider = new UsageViewProvider(
 		context.secrets,
-		() => vscode.commands.executeCommand('opencodeGo.configure'),
+		() => vscode.commands.executeCommand('opencodeGoTracker.configure'),
 		token =>
 			fetchUsage(
 				token,
@@ -31,7 +31,7 @@ export function activate(context: vscode.ExtensionContext): void {
 			),
 		() =>
 			vscode.workspace
-				.getConfiguration('opencodeGoUsageTracker')
+				.getConfiguration('opencodeGoTracker')
 				.get(
 					'resetAtDateTimeFormat',
 					DEFAULT_RESET_AT_DATE_TIME_FORMAT
@@ -47,7 +47,7 @@ export function activate(context: vscode.ExtensionContext): void {
 			)) === 'Sign Out',
 		() =>
 			vscode.workspace
-				.getConfiguration('opencodeGoUsageTracker')
+				.getConfiguration('opencodeGoTracker')
 				.get('chartStyle', DEFAULT_USAGE_CHART_STYLE)
 	);
 	const panel = new UsagePanelProvider(
@@ -58,11 +58,11 @@ export function activate(context: vscode.ExtensionContext): void {
 				globalThis.fetch,
 				context.extension.packageJSON.version
 			),
-		() => vscode.commands.executeCommand('opencodeGo.configure'),
+		() => vscode.commands.executeCommand('opencodeGoTracker.configure'),
 		() => provider.requestSignOut(),
 		() =>
 			vscode.workspace
-				.getConfiguration('opencodeGoUsageTracker')
+				.getConfiguration('opencodeGoTracker')
 				.get(
 					'resetAtDateTimeFormat',
 					DEFAULT_RESET_AT_DATE_TIME_FORMAT
@@ -92,7 +92,7 @@ export function activate(context: vscode.ExtensionContext): void {
 			provider
 		),
 		vscode.workspace.onDidChangeConfiguration(event => {
-			if (event.affectsConfiguration('opencodeGoUsageTracker')) {
+			if (event.affectsConfiguration('opencodeGoTracker')) {
 				provider.updateView();
 				panel.updateView();
 			}
@@ -102,43 +102,46 @@ export function activate(context: vscode.ExtensionContext): void {
 				void panel.refresh();
 			}
 		}),
-		vscode.commands.registerCommand('opencodeGo.configure', async () => {
-			const revision = provider.getCredentialRevision();
-			const token = await vscode.window.showInputBox({
-				title: 'OpenCode Go API Key',
-				prompt: 'Enter an eligible OpenCode API key',
-				password: true,
-				ignoreFocusOut: true
-			});
-			if (token === undefined) {
-				return;
-			}
-			if (!token.trim()) {
-				void vscode.window.showErrorMessage(
-					'An API key cannot be empty.'
-				);
-				return;
-			}
-			try {
-				if (await provider.saveKey(token.trim(), revision)) {
-					void vscode.window.showInformationMessage(
-						'OpenCode Go API key saved.'
+		vscode.commands.registerCommand(
+			'opencodeGoTracker.configure',
+			async () => {
+				const revision = provider.getCredentialRevision();
+				const token = await vscode.window.showInputBox({
+					title: 'OpenCode Go API Key',
+					prompt: 'Enter an eligible OpenCode API key',
+					password: true,
+					ignoreFocusOut: true
+				});
+				if (token === undefined) {
+					return;
+				}
+				if (!token.trim()) {
+					void vscode.window.showErrorMessage(
+						'An API key cannot be empty.'
 					);
-				} else {
-					void vscode.window.showInformationMessage(
-						'The API key was not saved because sign out occurred.'
+					return;
+				}
+				try {
+					if (await provider.saveKey(token.trim(), revision)) {
+						void vscode.window.showInformationMessage(
+							'OpenCode Go API key saved.'
+						);
+					} else {
+						void vscode.window.showInformationMessage(
+							'The API key was not saved because sign out occurred.'
+						);
+					}
+				} catch {
+					void vscode.window.showErrorMessage(
+						'Could not save the OpenCode Go API key.'
 					);
 				}
-			} catch {
-				void vscode.window.showErrorMessage(
-					'Could not save the OpenCode Go API key.'
-				);
 			}
-		}),
-		vscode.commands.registerCommand('opencodeGo.refresh', () =>
+		),
+		vscode.commands.registerCommand('opencodeGoTracker.refresh', () =>
 			Promise.all([provider.refresh(), panel.refresh()])
 		),
-		vscode.commands.registerCommand('opencodeGo.showUsage', () =>
+		vscode.commands.registerCommand('opencodeGoTracker.showUsage', () =>
 			vscode.commands.executeCommand(
 				`${UsagePanelProvider.viewType}.focus`
 			)
