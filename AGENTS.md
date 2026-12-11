@@ -83,4 +83,10 @@ dependency management.
 - TypeScript 7 (native) has no `lib/tsserver.js`, so do not set `js/ts.tsdk.path`
   to `node_modules/typescript/lib`. Install the TypeScript (Native Preview)
   extension for editor support; `yarn compile` uses the workspace TS 7 binary.
-- No lint or publishing workflow is configured yet.
+- Publish from `.github/workflows/publish.yml` by running the workflow manually
+  (`workflow_dispatch`); it has no automatic trigger. It publishes the
+  `package.json` version and uses Marketplace Trusted Publishing
+  (`vsce publish --oidc`), storing no Personal Access Token. `vsce` compares
+  the minimum of the `@types/vscode` range with the minimum of `engines.vscode`
+  and rejects a newer declared type range, so keep those minimums aligned.
+- No lint workflow is configured yet.

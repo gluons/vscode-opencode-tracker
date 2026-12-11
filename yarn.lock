@@ -337,7 +337,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/vscode@npm:^1.146.0":
+"@types/vscode@npm:^1.96.0":
   version: 1.146.0
   resolution: "@types/vscode@npm:1.146.0"
   checksum: 10c0/b283a6ae158e893bce7f212d4bc59e64b380549bc54f89c8439047ec238a245b89657ea6f2d6bb344a8745321b6199a24f6a310a01beef409976b9a3ba8c793a
@@ -1194,7 +1194,7 @@ __metadata:
   dependencies:
     "@gluons/prettier-config": "npm:^3.1.1"
     "@types/node": "npm:^24.19.5"
-    "@types/vscode": "npm:^1.146.0"
+    "@types/vscode": "npm:^1.96.0"
     "@vscode/vsce": "npm:^4.1.1"
     dayjs: "npm:^1.11.23"
     prettier: "npm:^3.10.2"

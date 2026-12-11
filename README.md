@@ -57,3 +57,25 @@ set it to `bar` to display horizontal progress bars.
 
 The project uses Yarn 4 with the `node_modules` linker. The package command
 uses npm to include production dependencies in the VSIX.
+
+## Publishing
+
+Publishing runs from GitHub Actions in
+[`.github/workflows/publish.yml`](.github/workflows/publish.yml) with
+[Marketplace Trusted Publishing](https://code.visualstudio.com/api/working-with-extensions/publishing-extension#secure-automated-publishing-to-visual-studio-marketplace).
+The workflow exchanges a GitHub OIDC token for a short-lived Marketplace
+credential, so no Personal Access Token is stored in the repository.
+
+Configure the `gluons` publisher once before the first release:
+
+1. Open the publisher in the
+   [Marketplace management page](https://marketplace.visualstudio.com/manage)
+   and select **Trusted Publishing**.
+2. Create a policy with repository owner `gluons`, repository
+   `vscode-opencode-tracker`, workflow `publish.yml`, and an empty
+   **Environment** field.
+
+To release, update `version` in `package.json` and commit the change. Then open
+the **Actions** tab, select **Publish**, and choose **Run workflow**. The
+workflow checks formatting and tests, builds the VSIX, uploads it as an artifact,
+and publishes the `package.json` version. It has no automatic trigger.
