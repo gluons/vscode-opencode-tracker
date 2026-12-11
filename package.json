@@ -18,7 +18,7 @@
   ],
   "engines": {
     "node": ">=24",
-    "vscode": "^1.96.0"
+    "vscode": ">=1.96.0"
   },
   "scripts": {
     "clean": "rm -rf dist out",
