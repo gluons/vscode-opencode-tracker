@@ -136,7 +136,7 @@ export function activate(context: vscode.ExtensionContext): void {
 			}
 		}),
 		vscode.commands.registerCommand('opencodeGo.refresh', () =>
-			provider.refresh()
+			Promise.all([provider.refresh(), panel.refresh()])
 		),
 		vscode.commands.registerCommand('opencodeGo.showUsage', () =>
 			vscode.commands.executeCommand(
