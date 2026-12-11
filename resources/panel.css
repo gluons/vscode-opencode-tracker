@@ -271,9 +271,22 @@ button:focus-visible {
 	display: block;
 }
 
-#configure {
+#configure:not([hidden]) {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
 	background: var(--vscode-button-background);
 	color: var(--vscode-button-foreground);
+}
+
+#configure[hidden] {
+	display: none;
+}
+
+#configure svg {
+	flex: none;
+	width: 14px;
+	height: 14px;
 }
 
 .actions {

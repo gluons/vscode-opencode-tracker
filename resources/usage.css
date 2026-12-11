@@ -366,6 +366,10 @@ button.secondary:hover {
 #signOut {
 	width: 100%;
 	padding: 8px 12px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 7px;
 	border: 1px solid
 		color-mix(
 			in srgb,
@@ -387,6 +391,20 @@ button.secondary:hover {
 	background: var(--vscode-errorForeground, #f14c4c);
 	border-color: var(--vscode-errorForeground, #f14c4c);
 	box-shadow: 0 6px 18px rgba(239, 68, 68, 0.3);
+}
+#configure:not([hidden]),
+#refresh:not([hidden]) {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+}
+#configure > svg,
+#refresh > svg,
+#signOut > svg {
+	flex: none;
+	width: 14px;
+	height: 14px;
 }
 .loading {
 	display: flex;

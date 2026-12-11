@@ -191,7 +191,7 @@ export class UsageViewProvider implements vscode.WebviewViewProvider {
           <div class="panel-icon" aria-hidden="true">${KEY_ICON}</div>
           <p class="panel-title">No key connected</p>
           <p class="panel-text">Connect an OpenCode Go API key to view usage.</p>
-          <button id="configure">Configure API key</button>
+          <button id="configure">${KEY_ICON}<span>Configure API key</span></button>
         </section>`;
 		} else if (this.state === 'error') {
 			body = `
@@ -199,8 +199,8 @@ export class UsageViewProvider implements vscode.WebviewViewProvider {
           <div class="panel-icon" aria-hidden="true">${WARNING_ICON}</div>
           <p class="panel-text">${escapeHtml(this.errorMessage)}</p>
           <div class="actions">
-            <button id="configure">Configure API key</button>
-            <button id="refresh" class="secondary">Try again</button>
+            <button id="configure">${KEY_ICON}<span>Configure API key</span></button>
+            <button id="refresh" class="secondary">${REFRESH_ICON}<span>Try again</span></button>
           </div>
         </section>`;
 		} else {
@@ -215,7 +215,7 @@ export class UsageViewProvider implements vscode.WebviewViewProvider {
 			BODY: body,
 			SIGN_OUT:
 				this.hasKey && !this.signingOut
-					? '<div class="actions"><button id="signOut">Sign out</button></div>'
+					? `<div class="actions"><button id="signOut">${SIGN_OUT_ICON}<span>Sign out</span></button></div>`
 					: ''
 		});
 		return html
@@ -461,9 +461,13 @@ function renderTemplate(
 	return result;
 }
 
-const KEY_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="4"/><path d="M11 11l9 9"/><path d="M17 17l2-2"/></svg>`;
+const KEY_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="4"/><path d="M11 11l9 9"/><path d="M17 17l2-2"/></svg>`;
 
 const WARNING_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 21 20H3z"/><path d="M12 9.5v4.5"/><path d="M12 17h.01"/></svg>`;
+
+const REFRESH_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>`;
+
+const SIGN_OUT_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/><path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/></svg>`;
 
 function clampPercent(value: number): number {
 	return Math.min(100, Math.max(0, value));

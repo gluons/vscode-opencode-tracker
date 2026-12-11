@@ -64,14 +64,14 @@ test('sign out button removes the secret and returns to the unconfigured view', 
 	resolveView(provider, view.view);
 	await provider.refresh();
 	assert.match(view.webview.html, /42% used/);
-	assert.match(view.webview.html, /<button id="signOut">Sign out<\/button>/);
+	assert.match(view.webview.html, /id="signOut"[^>]*>[\s\S]*?Sign out/);
 
 	view.send('signOut');
 	await new Promise<void>(resolve => setImmediate(resolve));
 	assert.deepEqual(deleted, [SECRET_KEY]);
 	assert.equal(key, undefined);
 	assert.match(view.webview.html, /Connect an OpenCode Go API key/);
-	assert.doesNotMatch(view.webview.html, /42% used|<button id="signOut">/);
+	assert.doesNotMatch(view.webview.html, /42% used|id="signOut"/);
 
 	await provider.refresh();
 	assert.match(view.webview.html, /Connect an OpenCode Go API key/);
@@ -227,7 +227,7 @@ test('a sign out failure keeps the key and reports the error', async () => {
 	await provider.refresh();
 	await provider.signOut();
 	assert.match(view.webview.html, /Could not remove the API key/);
-	assert.match(view.webview.html, /<button id="signOut">Sign out<\/button>/);
+	assert.match(view.webview.html, /id="signOut"[^>]*>[\s\S]*?Sign out/);
 	assert.doesNotMatch(view.webview.html, /secret details must not be shown/);
 });
 
@@ -254,7 +254,7 @@ test('sign out remains available when the API key is invalid', async () => {
 	resolveView(provider, view.view);
 	await provider.refresh();
 	assert.match(view.webview.html, /The API key is invalid/);
-	assert.match(view.webview.html, /<button id="signOut">Sign out<\/button>/);
+	assert.match(view.webview.html, /id="signOut"[^>]*>[\s\S]*?Sign out/);
 	await provider.signOut();
 	assert.equal(key, undefined);
 	assert.match(view.webview.html, /Connect an OpenCode Go API key/);
@@ -291,12 +291,12 @@ test('a request completing after sign out cannot restore usage', async () => {
 	const view = createView();
 	resolveView(provider, view.view);
 	await started;
-	assert.match(view.webview.html, /<button id="signOut">Sign out<\/button>/);
+	assert.match(view.webview.html, /id="signOut"[^>]*>[\s\S]*?Sign out/);
 	await provider.signOut();
 	finishRequest?.(usage);
 	await new Promise<void>(resolve => setImmediate(resolve));
 	assert.match(view.webview.html, /Connect an OpenCode Go API key/);
-	assert.doesNotMatch(view.webview.html, /42% used|<button id="signOut">/);
+	assert.doesNotMatch(view.webview.html, /42% used|id="signOut"/);
 });
 
 test('sign out asks for confirmation and keeps the key when declined', async () => {
@@ -335,7 +335,7 @@ test('sign out asks for confirmation and keeps the key when declined', async () 
 	assert.deepEqual(deleted, []);
 	assert.equal(key, 'test-key');
 	assert.match(view.webview.html, /42% used/);
-	assert.match(view.webview.html, /<button id="signOut">Sign out<\/button>/);
+	assert.match(view.webview.html, /id="signOut"[^>]*>[\s\S]*?Sign out/);
 });
 
 test('sign out removes the key when confirmed', async () => {
