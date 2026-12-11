@@ -10,7 +10,7 @@ indicator for each meter.
 - **Sidebar view** in an **OpenCode Go Usage Tracker** activity bar container. The usage
   chart style is configurable: a ring gauge (default) or horizontal bars.
 - **Status bar shortcut**: the right-aligned OpenCode Go icon opens a separate
-  **Usage** panel with bar charts for all three limits. The panel refreshes
+  **Usage (Panel)** view with bar charts for all three limits. The panel refreshes
   when opened, when it becomes visible, when the stored key changes, or when
   **Refresh** is selected.
 - **Three limits kept distinct**: the 5-hour, weekly, and monthly meters each
@@ -51,9 +51,12 @@ limits.
 | `OpenCode Go Usage Tracker: Configure API Key` | Prompt for a masked API key and store it securely. |
 | `OpenCode Go Usage Tracker: Refresh Usage`     | Reload usage in the sidebar view.                  |
 
-The status bar icon calls `opencodeGo.showUsage`, which focuses the **Usage**
-panel; that command is not contributed to the Command Palette, and it does not
-open a Quick Pick or an editor tab.
+The status bar icon calls `opencodeGo.showUsage`, which focuses the
+**Usage (Panel)** view; that command is not contributed to the Command Palette, and it
+does not open a Quick Pick or an editor tab. The view focus commands VS Code
+generates (`opencodeGoUsage.focus` and `opencodeGoUsagePanel.focus`) appear in
+the Command Palette as `Focus on Usage (Sidebar) View` and
+`Focus on Usage (Panel) View`.
 
 ## Settings
 

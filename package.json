@@ -62,7 +62,7 @@
       "opencodeGo": [
         {
           "id": "opencodeGoUsage",
-          "name": "Usage",
+          "name": "Usage (Sidebar)",
           "type": "webview",
           "icon": "resources/opencode-go-icon-activity.svg"
         }
@@ -70,7 +70,7 @@
       "opencodeGoPanel": [
         {
           "id": "opencodeGoUsagePanel",
-          "name": "Usage",
+          "name": "Usage (Panel)",
           "type": "webview",
           "icon": "resources/opencode-go-icon-activity.svg"
         }
