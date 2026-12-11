@@ -80,12 +80,12 @@
       {
         "command": "opencodeGo.configure",
         "title": "Configure API Key",
-        "category": "OpenCode Go"
+        "category": "OpenCode Go Tracker"
       },
       {
         "command": "opencodeGo.refresh",
         "title": "Refresh Usage",
-        "category": "OpenCode Go",
+        "category": "OpenCode Go Tracker",
         "icon": "$(refresh)"
       }
     ],

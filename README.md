@@ -32,9 +32,9 @@ Usage is always shown as **used**, not remaining.
    code --install-extension out/opencode-go-usage-tracker-<version>.vsix
    ```
 
-2. Connect an API key with **OpenCode Go: Configure API Key** from the Command
-   Palette, or the **Configure API key** button in the sidebar or panel. The
-   input is masked and is not echoed or logged.
+2. Connect an API key with **OpenCode Go Tracker: Configure API Key** from the
+   Command Palette, or the **Configure API key** button in the sidebar or panel.
+   The input is masked and is not echoed or logged.
 3. The sidebar view and the status bar panel show the current usage. Use the
    refresh icon in the sidebar view title, or **Refresh** in the panel, to
    fetch fresh figures.
@@ -46,14 +46,14 @@ limits.
 
 ## Commands
 
-| Command                          | Description                                           |
-| -------------------------------- | ----------------------------------------------------- |
-| `OpenCode Go: Configure API Key` | Prompt for a masked API key and store it securely.    |
-| `OpenCode Go: Refresh Usage`     | Reload usage in the sidebar view.                     |
-| `OpenCode Go: Show Usage`        | Focus the **Usage** panel opened from the status bar. |
+| Command                                  | Description                                        |
+| ---------------------------------------- | -------------------------------------------------- |
+| `OpenCode Go Tracker: Configure API Key` | Prompt for a masked API key and store it securely. |
+| `OpenCode Go Tracker: Refresh Usage`     | Reload usage in the sidebar view.                  |
 
-The status bar icon calls `opencodeGo.showUsage`; it does not open a Quick Pick
-or an editor tab.
+The status bar icon calls `opencodeGo.showUsage`, which focuses the **Usage**
+panel; that command is not contributed to the Command Palette, and it does not
+open a Quick Pick or an editor tab.
 
 ## Settings
 
