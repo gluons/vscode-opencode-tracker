@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import test from 'node:test';
+import { runInNewContext } from 'node:vm';
 import type * as vscode from 'vscode';
 import { UsageError, type Usage } from '../src/api';
 import { UsagePanelProvider, type PanelAssets } from '../src/statusBar';
@@ -88,6 +91,54 @@ const assets: PanelAssets = {
 	css: uri('panel.css'),
 	script: uri('panel.js')
 };
+
+test('panel refresh is disabled without a key and enabled after configuration', () => {
+	let onMessage: ((event: { data: unknown }) => void) | undefined;
+	const refresh = { disabled: true, addEventListener() {} };
+	const messageText = { textContent: '' };
+	const message = {
+		hidden: false,
+		querySelector: () => messageText,
+		classList: { toggle() {} }
+	};
+	const elements: Record<string, object> = {
+		refresh,
+		message,
+		meters: { hidden: true, replaceChildren() {} },
+		configure: { hidden: true, addEventListener() {} },
+		'meter-template': {}
+	};
+	runInNewContext(
+		readFileSync(join(process.cwd(), 'resources', 'panel.js'), 'utf8'),
+		{
+			acquireVsCodeApi: () => ({ postMessage() {} }),
+			document: { getElementById: (id: string) => elements[id] },
+			window: {
+				addEventListener(
+					_type: string,
+					listener: (event: { data: unknown }) => void
+				) {
+					onMessage = listener;
+				}
+			}
+		}
+	);
+	const update = (kind: string) => {
+		assert.ok(onMessage);
+		onMessage({ data: { type: 'state', state: { kind, meters: [] } } });
+	};
+
+	for (const kind of ['loading', 'unconfigured']) {
+		update(kind);
+		assert.equal(refresh.disabled, true, kind);
+	}
+	for (const kind of ['ready', 'error']) {
+		update(kind);
+		assert.equal(refresh.disabled, false, kind);
+	}
+	update('unconfigured');
+	assert.equal(refresh.disabled, true);
+});
 
 test('panel shows all usage meters, reset times and rate limit', async () => {
 	let configured = 0;

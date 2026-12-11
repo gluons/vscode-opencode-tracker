@@ -23,7 +23,8 @@ window.addEventListener('message', event => {
 	configure.hidden = state.kind !== 'unconfigured' && state.kind !== 'error';
 	message.hidden = state.kind === 'ready';
 	message.classList.toggle('loading', state.kind === 'loading');
-	refresh.disabled = state.kind === 'loading';
+	refresh.disabled =
+		state.kind === 'loading' || state.kind === 'unconfigured';
 
 	if (state.kind === 'loading' || state.kind === 'unconfigured') {
 		messageText.textContent =
