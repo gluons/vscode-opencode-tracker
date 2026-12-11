@@ -7,7 +7,7 @@
   "license": "Unlicense",
   "repository": {
     "type": "git",
-    "url": "https://gitlab.com/gluons/vscode-opencode-tracker.git"
+    "url": "https://github.com/gluons/vscode-opencode-tracker.git"
   },
   "icon": "resources/opencode-go-icon.png",
   "packageManager": "yarn@4.19.0",
