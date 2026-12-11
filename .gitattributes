@@ -1,0 +1,2 @@
+# Bundled webview UI and icon assets: keep them out of GitHub's language statistics.
+resources/** linguist-vendored
