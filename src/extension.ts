@@ -14,7 +14,7 @@ export function activate(context: vscode.ExtensionContext): void {
 		'opencodeGo.usage',
 		vscode.StatusBarAlignment.Right
 	);
-	statusBar.name = 'OpenCode Go Usage';
+	statusBar.name = 'OpenCode Go Usage Tracker';
 	statusBar.text = '$(opencode-go)';
 	statusBar.tooltip = 'Show OpenCode Go usage';
 	statusBar.command = 'opencodeGo.showUsage';

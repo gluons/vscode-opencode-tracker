@@ -37,14 +37,14 @@
       "activitybar": [
         {
           "id": "opencodeGo",
-          "title": "OpenCode Go",
+          "title": "OpenCode Go Usage Tracker",
           "icon": "resources/opencode-go-icon-activity.svg"
         }
       ],
       "panel": [
         {
           "id": "opencodeGoPanel",
-          "title": "OpenCode Go",
+          "title": "OpenCode Go Usage Tracker",
           "icon": "resources/opencode-go-icon-activity.svg"
         }
       ]
@@ -80,12 +80,12 @@
       {
         "command": "opencodeGo.configure",
         "title": "Configure API Key",
-        "category": "OpenCode Go Tracker"
+        "category": "OpenCode Go Usage Tracker"
       },
       {
         "command": "opencodeGo.refresh",
         "title": "Refresh Usage",
-        "category": "OpenCode Go Tracker",
+        "category": "OpenCode Go Usage Tracker",
         "icon": "$(refresh)"
       }
     ],

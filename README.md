@@ -7,7 +7,7 @@ indicator for each meter.
 
 ## Features
 
-- **Sidebar view** in an **OpenCode Go** activity bar container. The usage
+- **Sidebar view** in an **OpenCode Go Usage Tracker** activity bar container. The usage
   chart style is configurable: a ring gauge (default) or horizontal bars.
 - **Status bar shortcut**: the right-aligned OpenCode Go icon opens a separate
   **Usage** panel with bar charts for all three limits. The panel refreshes
@@ -32,7 +32,7 @@ Usage is always shown as **used**, not remaining.
    code --install-extension out/opencode-go-usage-tracker-<version>.vsix
    ```
 
-2. Connect an API key with **OpenCode Go Tracker: Configure API Key** from the
+2. Connect an API key with **OpenCode Go Usage Tracker: Configure API Key** from the
    Command Palette, or the **Configure API key** button in the sidebar or panel.
    The input is masked and is not echoed or logged.
 3. The sidebar view and the status bar panel show the current usage. Use the
@@ -46,10 +46,10 @@ limits.
 
 ## Commands
 
-| Command                                  | Description                                        |
-| ---------------------------------------- | -------------------------------------------------- |
-| `OpenCode Go Tracker: Configure API Key` | Prompt for a masked API key and store it securely. |
-| `OpenCode Go Tracker: Refresh Usage`     | Reload usage in the sidebar view.                  |
+| Command                                        | Description                                        |
+| ---------------------------------------------- | -------------------------------------------------- |
+| `OpenCode Go Usage Tracker: Configure API Key` | Prompt for a masked API key and store it securely. |
+| `OpenCode Go Usage Tracker: Refresh Usage`     | Reload usage in the sidebar view.                  |
 
 The status bar icon calls `opencodeGo.showUsage`, which focuses the **Usage**
 panel; that command is not contributed to the Command Palette, and it does not
