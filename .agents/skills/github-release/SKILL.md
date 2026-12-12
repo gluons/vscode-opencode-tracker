@@ -53,6 +53,6 @@ Confirm the result with `gh release view <tag> --json name,url,isDraft,body` and
 
 - The argument defines the release; never substitute a different tag, and tag and version must agree. Ask before creating a new tag. If the tag already exists, force-push it to the intended commit instead of refusing or leaving a stale tag, and mention the move in the final report.
 - Do not claim breaking changes or features that are not in the diff.
-- Marketplace publishing is separate and manual (`.github/workflows/publish.yml`, `workflow_dispatch`); a GitHub release does not publish the extension.
+- Marketplace publishing is separate and manual (`.github/workflows/publish-vscode-marketplace.yml`, `workflow_dispatch`); a GitHub release does not publish the extension.
 - Do not change source, README, or `package.json` while writing a release. Report unrelated problems (for example a section dropped from the README) as a side note instead of fixing them in the same task.
 - Keep credentials out of notes and command output.

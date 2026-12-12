@@ -83,7 +83,7 @@ dependency management.
 - TypeScript 7 (native) has no `lib/tsserver.js`, so do not set `js/ts.tsdk.path`
   to `node_modules/typescript/lib`. Install the TypeScript (Native Preview)
   extension for editor support; `yarn compile` uses the workspace TS 7 binary.
-- Publish from `.github/workflows/publish.yml` by running the workflow manually
+- Publish from `.github/workflows/publish-vscode-marketplace.yml` by running the workflow manually
   (`workflow_dispatch`); it has no automatic trigger. It publishes the
   `package.json` version and uses Marketplace Trusted Publishing
   (`vsce publish --oidc`), storing no Personal Access Token. `vsce` compares
