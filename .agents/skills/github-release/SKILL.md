@@ -1,0 +1,58 @@
+---
+name: github-release
+description: Write and publish a GitHub release for the OpenCode Go Usage Tracker VS Code extension (gluons/vscode-opencode-tracker), using the release tag given as an argument. Use when the user asks to write, draft, or create a release for a version tag, or to write release notes.
+---
+
+# GitHub release for vscode-opencode-tracker
+
+The release tag is an argument, a tag like `vX.Y.Z`. Use that exact tag in every step below. If no tag was given, ask for it instead of defaulting to the newest tag or the `package.json` version.
+
+Write notes from the actual changes between the previous release tag and the given tag, match the established note style, and publish with `gh`. Never invent changes or let `gh` create the tag implicitly.
+
+## Gather the facts
+
+1. Validate the argument: it should look like `vX.Y.Z`. Check that `package.json` `version` equals the tag without the leading `v`; if they disagree, stop and ask which one is correct.
+2. Determine the previous release tag: `git tag --list --sort=-v:refname` and `gh release list --limit 10`. Use the highest tag below the given one that has a release.
+3. Refresh tags and compare local and remote:
+   ```sh
+   git fetch --tags --prune
+   git ls-remote --tags origin
+   ```
+   Verify the given tag's dereferenced commit (`<tag>^{}`) is the commit you intend, normally `main` HEAD (`git log --oneline -5`). If the tag does not exist, create it after asking. If it already exists, force-push it to the intended commit:
+   ```sh
+   git tag -f <tag> <commit>
+   git push --force origin refs/tags/<tag>
+   ```
+4. List existing releases so you do not duplicate one: `gh release list --limit 10`. If the given tag already has a release, edit it instead, or ask.
+5. Read the previous release body for tone and structure: `gh release view <prev> --json body`.
+6. Collect the changes: `git log --oneline <prev>..<tag>` and `git diff --stat <prev>..<tag>`. Read diffs for anything user-facing or breaking.
+
+## Compose the notes
+
+- Title is the tag itself, matching earlier releases.
+- Use `###` sections with an emoji: `### ✨ Improvements`, `### 🐛 Fixes`, `### 📝 Documentation`, `### 🔧 Maintenance`; omit empty sections. Put `### ⚠️ Breaking changes` last when present, with a migration table if identifiers changed.
+- Describe user-visible effects in past-tense bullets, not commit subjects. A pure docs and version-bump release says so: "This release contains no functional or behavior changes to the extension."
+- Bold settings, commands, and view names. Mention engine, dependency, or Node changes only when they affect users.
+- End with the compare link:
+  `**Full changelog:** https://github.com/gluons/vscode-opencode-tracker/compare/<prev>...<tag>`
+- Do not add Marketplace install instructions or links to assets that are not attached.
+
+## Publish
+
+```sh
+gh auth status
+# write the body to a file, then:
+gh release create <tag> --verify-tag --title "<tag>" --notes-file /tmp/opencode/release-<tag>.md
+```
+
+`--verify-tag` fails if the tag is missing instead of creating it. Do not use `--generate-notes`; its groups do not match this repo's style. Leave the release published (not `--draft`) unless the user asks for a draft, because earlier releases are published immediately.
+
+Confirm the result with `gh release view <tag> --json name,url,isDraft,body` and report the URL.
+
+## Constraints
+
+- The argument defines the release; never substitute a different tag, and tag and version must agree. Ask before creating a new tag. If the tag already exists, force-push it to the intended commit instead of refusing or leaving a stale tag, and mention the move in the final report.
+- Do not claim breaking changes or features that are not in the diff.
+- Marketplace publishing is separate and manual (`.github/workflows/publish.yml`, `workflow_dispatch`); a GitHub release does not publish the extension.
+- Do not change source, README, or `package.json` while writing a release. Report unrelated problems (for example a section dropped from the README) as a side note instead of fixing them in the same task.
+- Keep credentials out of notes and command output.
