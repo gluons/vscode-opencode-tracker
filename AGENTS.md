@@ -89,4 +89,11 @@ dependency management.
   (`vsce publish --oidc`), storing no Personal Access Token. `vsce` compares
   the minimum of the `@types/vscode` range with the minimum of `engines.vscode`
   and rejects a newer declared type range, so keep those minimums aligned.
+- Publish to Open VSX from `.github/workflows/publish-openvsx.yml`, also run
+  manually via `workflow_dispatch`. It uses Open VSX Trusted Publishing
+  (`ovsx publish --trusted-publishing`), so no access token is stored. The
+  extension must already have an active version published the ordinary way,
+  and the trusted publisher registration must reference this workflow file.
+  `ovsx` requires the `publisher` field in `package.json` to match the Open VSX
+  namespace case exactly.
 - No lint workflow is configured yet.

@@ -26,7 +26,8 @@ Usage is always shown as **used**, not remaining.
 ## Getting started
 
 1. Install **OpenCode Go Usage Tracker** from the
-   [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=gluons.opencode-go-usage-tracker),
+   [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=gluons.opencode-go-usage-tracker)
+   or [Open VSX](https://open-vsx.org/extension/gluons/opencode-go-usage-tracker),
    or run:
 
     ```sh
