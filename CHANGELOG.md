@@ -14,10 +14,6 @@ All notable changes to this project are documented here. See also the [GitHub re
 - Updated the README's OpenCode Go link, installation steps, and view names.
 - Added the `generate-changelog` skill and aligned the `github-release` skill with it.
 
-### 🔧 Maintenance
-
-- Bumped the version to 0.0.5.
-
 **Full changelog:** [v0.0.4...v0.0.5](https://github.com/gluons/vscode-opencode-tracker/compare/v0.0.4...v0.0.5)
 
 ## v0.0.4
