@@ -1,6 +1,6 @@
 ---
 name: generate-changelog
-description: Generate or update CHANGELOG.md for the OpenCode Go Usage Tracker VS Code extension (gluons/vscode-opencode-tracker) from git tags, in the style of the repository's GitHub releases. Use when the user asks to create, generate, update, or refresh the changelog or CHANGELOG.md.
+description: Generate or update CHANGELOG.md for the OpenCode Go Usage Tracker VS Code extension (gluons/vscode-opencode-tracker) from git tags, in the style of the repository's GitHub releases, then commit it and move the release tag onto the commit when applicable. Use when the user asks to create, generate, update, or refresh the changelog or CHANGELOG.md.
 ---
 
 # Changelog for vscode-opencode-tracker
@@ -80,8 +80,27 @@ Extension identifiers were renamed to `opencodeGoTracker`. Update any keybinding
 - `github-release` writes release notes in this same style. When `CHANGELOG.md` already has an entry for the tag, it uses that entry as the basis for the release body, so an entry written ahead of a release becomes the release notes.
 - Do not create or edit GitHub releases; that is the `github-release` skill. If a release's notes are wrong, fix the release with that skill and rerun this one instead of correcting only the changelog.
 
+## Commit and move the tag
+
+After the changelog is written and verified, commit it, then move the release tag onto the commit when the previous HEAD was tagged. Never push anything to the remote.
+
+1. Stage only the changelog: `git add CHANGELOG.md`. If other changes are already staged, unstage them first (`git restore --staged .`) and mention them in the final report; commit only `CHANGELOG.md`.
+2. Commit with a Gitmoji message following `.github/copilot-commit-message-instructions.md`:
+   - `📝 Add changelog` when the file is new, `📝 Update changelog` when it already existed.
+   - Sign the commit if possible. Check `git config --get commit.gpgsign` and `git config user.signingkey`; if a signing key is configured, sign with `git commit -S`. If signing fails or no key is configured, commit unsigned and say so in the final report.
+3. Check whether the commit before the changelog commit (the parent of the new commit) carries a tag:
+   ```sh
+   git tag --points-at <parent>
+   ```
+   If it does, move that tag to the changelog commit so the release includes the changelog:
+   - Annotated tag: reuse its exact message from `git tag -l --format='%(contents)' <tag>` (the message without the signature block). If the old tag was signed (`git tag -v <tag>` succeeds or its contents contain a PGP signature), re-sign the new tag with `git tag -f -s -m "<message>" <tag> <new-commit>`; otherwise recreate it unsigned with `git tag -f -a -m "<message>" <tag> <new-commit>`. If re-signing fails, fall back to an unsigned annotated tag and say so.
+   - Lightweight tag: `git tag -f <tag> <new-commit>`.
+   - Verify with `git tag --points-at <new-commit>` and, for a signed tag, `git tag -v <tag>`.
+   - Mention the tag move in the final report; do not force-push the tag to the remote.
+4. If the parent commit has no tag, leave the tags alone.
+
 ## Constraints
 
 - Do not change source, `package.json`, README, or other documentation while writing the changelog.
-- Do not commit unless the user asks.
+- Commit the changelog as described above, but never push commits or tags to the remote.
 - Keep credentials out of the changelog and command output.
