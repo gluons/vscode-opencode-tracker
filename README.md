@@ -5,6 +5,8 @@ subscription usage inside the editor. It reports the 5-hour rolling, weekly,
 and monthly limits as used percentages, with reset times and a rate-limited
 indicator for each meter.
 
+![OpenCode Go Usage Tracker screenshot](docs/screenshot.png)
+
 ## Features
 
 - **Sidebar view** in an **OpenCode Go Usage Tracker** activity bar container. The usage
