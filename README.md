@@ -1,6 +1,6 @@
 # OpenCode Go Usage Tracker
 
-A VS Code extension that shows your [OpenCode Go](https://opencode.ai/docs/console/go/#usage)
+A VS Code extension that shows your [OpenCode Go](https://opencode.ai/docs/console/go/)
 subscription usage inside the editor. It reports the 5-hour rolling, weekly,
 and monthly limits as used percentages, with reset times and a rate-limited
 indicator for each meter.
