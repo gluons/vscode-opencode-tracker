@@ -27,12 +27,7 @@ Usage is always shown as **used**, not remaining.
 
 1. Install **OpenCode Go Usage Tracker** from the
    [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=gluons.opencode-go-usage-tracker)
-   or [Open VSX](https://open-vsx.org/extension/gluons/opencode-go-usage-tracker),
-   or run:
-
-    ```sh
-    code --install-extension gluons.opencode-go-usage-tracker
-    ```
+   or [Open VSX](https://open-vsx.org/extension/gluons/opencode-go-usage-tracker).
 
 2. Connect an API key with **OpenCode Go Usage Tracker: Configure API Key** from the
    Command Palette, or the **Configure API key** button in the sidebar or panel.
