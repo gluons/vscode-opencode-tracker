@@ -32,7 +32,8 @@ Write notes from the actual changes between the previous `vX.Y.Z` tag and the gi
 
 - Title is the tag itself, matching earlier releases.
 - Use `###` sections with an emoji: `### ✨ Improvements`, `### 🐛 Fixes`, `### 📝 Documentation`, `### 🔧 Maintenance`; omit empty sections. Put `### ⚠️ Breaking changes` last when present, with a migration table if identifiers changed.
-- Describe user-visible effects in past-tense bullets, not commit subjects. When the only sections are `### 📝 Documentation` and `### 🔧 Maintenance` (a version-only bump counts as maintenance), add the line `This release contains no functional or behavior changes to the extension.` after the last section, before the compare link.
+- Describe user-visible effects in past-tense bullets, not commit subjects. Never write a bullet for the version bump itself, such as `Bump version to <version>`; the title already says it. Skip such commits when collecting the changes.
+- When the only sections are `### 📝 Documentation` and `### 🔧 Maintenance` (a version-only bump counts as maintenance), add the line `This release contains no functional or behavior changes to the extension.` after the last section, before the compare link.
 - Bold settings, commands, and view names. Mention engine, dependency, or Node changes only when they affect users.
 - End with the compare link:
   `**Full changelog:** https://github.com/gluons/vscode-opencode-tracker/compare/<prev>...<tag>`

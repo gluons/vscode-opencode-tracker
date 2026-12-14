@@ -56,6 +56,7 @@ Extension identifiers were renamed to `opencodeGoTracker`. Update any keybinding
 - Each version heading is the bare tag, `## <tag>`, with no emoji before it, followed by a blank line. Do not add release dates.
 - Sections use `###` with an emoji, in this order, and empty sections are omitted: `### ✨ Improvements`, `### 🐛 Fixes`, `### 📝 Documentation`, `### 🔧 Maintenance`, then `### ⚠️ Breaking changes` last when present.
 - Bullets are `-` and describe user-visible effects in past tense, not commit subjects. Bold settings, commands, and view names.
+- Never write a bullet for the version bump itself, such as `Bump version to <version>`; the `## <tag>` heading already says it. Skip such commits when composing an entry from git history.
 - When the only sections are `### 📝 Documentation` and `### 🔧 Maintenance` (a version-only bump counts as maintenance), add the line `This release contains no functional or behavior changes to the extension.` after the last section, before the compare link. `github-release` writes the same line.
 - The first release has no sections and no compare link. Its body is `First release. 🎉`.
 - Every other entry ends with `**Full changelog:** [<prev>...<tag>](https://github.com/gluons/vscode-opencode-tracker/compare/<prev>...<tag>)`.
