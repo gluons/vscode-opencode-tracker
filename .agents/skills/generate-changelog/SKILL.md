@@ -16,12 +16,15 @@ Write `CHANGELOG.md` at the repository root with one entry per git tag, newest f
    ```
    Only `vX.Y.Z` tags are versions. Ignore any other tag and mention it in the final report.
 2. Read the existing file, if any. List the versions it already covers with `grep -n '^## ' CHANGELOG.md`.
-3. For each tag that needs an entry, find the previous tag: the next lower `vX.Y.Z` tag from the sorted list. The lowest tag has no previous tag.
-4. Prefer the published release notes, which are the canonical text:
+3. For each tag that needs an entry, find the previous tag: the next lower `vX.Y.Z` tag from the sorted list, whether or not that tag has a GitHub release. The lowest tag has no previous tag. `github-release` uses this same rule for its compare link, so a release and its changelog entry always cover the same range.
+4. Prefer the GitHub release notes, which are the canonical text. A draft release counts too, but mention it in the final report:
    ```sh
    gh release view <tag> --json body
    ```
-   Reuse the body's sections and bullets as written. Drop the `**Full changelog:**` line and rewrite it in the changelog's link style described below.
+   Reuse the body's sections and bullets as written, with only these conversions, so the entry matches the format below:
+   - Drop the release title; the `## <tag>` heading replaces it.
+   - Order the sections as listed below, even when the release lists them in another order.
+   - Drop the `**Full changelog:**` line and write the compare link in the changelog's style described below.
 5. When a tag has no release, or `gh` is unavailable or unauthenticated, compose the entry from the history instead:
    ```sh
    git log --oneline <prev>..<tag>
@@ -53,14 +56,14 @@ Extension identifiers were renamed to `opencodeGoTracker`. Update any keybinding
 - Each version heading is the bare tag, `## <tag>`, with no emoji before it, followed by a blank line. Do not add release dates.
 - Sections use `###` with an emoji, in this order, and empty sections are omitted: `### ✨ Improvements`, `### 🐛 Fixes`, `### 📝 Documentation`, `### 🔧 Maintenance`, then `### ⚠️ Breaking changes` last when present.
 - Bullets are `-` and describe user-visible effects in past tense, not commit subjects. Bold settings, commands, and view names.
-- A release with only documentation and maintenance changes ends with the line: `This release contains no functional or behavior changes to the extension.`
+- When the only sections are `### 📝 Documentation` and `### 🔧 Maintenance` (a version-only bump counts as maintenance), add the line `This release contains no functional or behavior changes to the extension.` after the last section, before the compare link. `github-release` writes the same line.
 - The first release has no sections and no compare link. Its body is `First release. 🎉`.
 - Every other entry ends with `**Full changelog:** [<prev>...<tag>](https://github.com/gluons/vscode-opencode-tracker/compare/<prev>...<tag>)`.
 - Entries are separated by a blank line. Do not add an `Unreleased` section unless the user asks for one.
 
 ## Update an existing file
 
-- Keep entries that are already present, including their wording, unless the user asks to rewrite them.
+- Keep entries that are already present, including their wording, unless the user asks to rewrite them. The one exception is an entry whose tag now has a GitHub release with a different body: replace the entry with the release body, because the release is canonical. This is how an entry first written from git history, or one left stale by an edited release, catches up. List every replaced entry in the final report so the user can review the diff.
 - Insert each missing entry at its version position, newest first, so a missing older tag goes below newer entries rather than at the top.
 - When the file exists but does not follow this format, ask before rewriting it.
 
@@ -69,11 +72,16 @@ Extension identifiers were renamed to `opencodeGoTracker`. Update any keybinding
 - Every `vX.Y.Z` tag has exactly one `## ` heading: compare `grep '^## ' CHANGELOG.md` with the tag list.
 - Headings are in descending version order and no heading has an emoji before the tag.
 - No entry has a date line, and every entry except the first release has a compare link to its previous tag.
-- Report the tags added and any tags without a GitHub release whose entries came from git history.
+- Every compare link points at the previous `vX.Y.Z` tag, the same range as the tag's GitHub release.
+- Report the tags added, any tags without a GitHub release whose entries came from git history, and any entries replaced to match a release.
+
+## Working with `github-release`
+
+- `github-release` writes release notes in this same style. When `CHANGELOG.md` already has an entry for the tag, it uses that entry as the basis for the release body, so an entry written ahead of a release becomes the release notes.
+- Do not create or edit GitHub releases; that is the `github-release` skill. If a release's notes are wrong, fix the release with that skill and rerun this one instead of correcting only the changelog.
 
 ## Constraints
 
 - Do not change source, `package.json`, README, or other documentation while writing the changelog.
-- Do not create or edit GitHub releases; that is the `github-release` skill.
 - Do not commit unless the user asks.
 - Keep credentials out of the changelog and command output.
