@@ -2,6 +2,21 @@
 
 All notable changes to this project are documented here. See also the [GitHub releases](https://github.com/gluons/vscode-opencode-tracker/releases).
 
+## v0.0.7
+
+### 📝 Documentation
+
+- Added Visual Studio Marketplace and Open VSX version badges to the README.
+
+### 🔧 Maintenance
+
+- Added the repository homepage and version badges to the extension manifest.
+- Excluded the `.agents` directory from packaged VSIX files.
+
+This release contains no functional or behavior changes to the extension.
+
+**Full changelog:** [v0.0.6...v0.0.7](https://github.com/gluons/vscode-opencode-tracker/compare/v0.0.6...v0.0.7)
+
 ## v0.0.6
 
 ### ✨ Improvements
