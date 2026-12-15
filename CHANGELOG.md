@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here. See also the [GitHub releases](https://github.com/gluons/vscode-opencode-tracker/releases).
 
+## v0.0.6
+
+### ✨ Improvements
+
+- Added OpenCode, usage, quota, tracker, AI, and monitor keywords to improve the extension's discoverability in the Marketplace.
+
+**Full changelog:** [v0.0.5...v0.0.6](https://github.com/gluons/vscode-opencode-tracker/compare/v0.0.5...v0.0.6)
+
 ## v0.0.5
 
 ### ✨ Improvements
