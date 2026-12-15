@@ -9,6 +9,8 @@ The release tag is an argument, a tag like `vX.Y.Z`. Use that exact tag in every
 
 Write notes from the actual changes between the previous `vX.Y.Z` tag and the given tag, match the established note style, and publish with `gh`. Never invent changes or let `gh` create the tag implicitly. The notes follow the same style as `CHANGELOG.md`, which the `generate-changelog` skill maintains from these releases.
 
+Exclude all changes under `.agents/` and `.github/` from release notes and changelog entries. When a commit changes both excluded and in-scope files, describe only its in-scope changes.
+
 ## Gather the facts
 
 1. Validate the argument: it should look like `vX.Y.Z`. Check that `package.json` `version` equals the tag without the leading `v`; if they disagree, stop and ask which one is correct.
@@ -25,8 +27,14 @@ Write notes from the actual changes between the previous `vX.Y.Z` tag and the gi
 3. Determine the previous tag: from `git tag --list --sort=-v:refname`, the next lower `vX.Y.Z` tag, whether or not it has a release. Ignore tags that are not `vX.Y.Z`. `generate-changelog` uses this same rule, so the compare link here matches the one in `CHANGELOG.md`. If there is no lower `vX.Y.Z` tag, this is the first release: its body is `First release. 🎉`, with no sections and no compare link, and the steps about a previous tag do not apply.
 4. List existing releases so you do not duplicate one: `gh release list --limit 10`. If the given tag already has a release, edit it instead, or ask.
 5. Read the most recent existing release body for tone and structure: `gh release view <tag of that release> --json body`.
-6. Collect the changes: `git log --oneline <prev>..<tag>` and `git diff --stat <prev>..<tag>`. Read diffs for anything user-facing or breaking.
-7. Check whether `CHANGELOG.md` already has an entry for the tag: `grep -n '^## <tag>$' CHANGELOG.md`. If it does, use that entry as the basis for the notes: keep its sections and bullets, drop the `## <tag>` heading (the release title replaces it), and write the compare link in the release style below. Then check it against the diff and correct anything it misses or gets wrong.
+6. Collect the in-scope changes, excluding `.agents/` and `.github/`:
+   ```sh
+   git log --oneline <prev>..<tag> -- . ':(exclude).agents/**' ':(exclude).github/**'
+   git diff --stat <prev>..<tag> -- . ':(exclude).agents/**' ':(exclude).github/**'
+   git diff <prev>..<tag> -- . ':(exclude).agents/**' ':(exclude).github/**'
+   ```
+   Read the in-scope diffs for anything user-facing or breaking. For commits that also touch excluded paths, describe only their in-scope changes.
+7. Check whether `CHANGELOG.md` already has an entry for the tag: `grep -n '^## <tag>$' CHANGELOG.md`. If it does, use that entry as the basis for the notes: keep its in-scope sections and bullets, drop any content describing changes under `.agents/` or `.github/`, drop the `## <tag>` heading (the release title replaces it), and write the compare link in the release style below. Then check it against the in-scope diff and correct anything it misses or gets wrong.
 
 ## Compose the notes
 
@@ -54,7 +62,7 @@ Confirm the result with `gh release view <tag> --json name,url,isDraft,body` and
 
 ## Update the changelog
 
-After creating or editing the release, when `CHANGELOG.md` exists at the repository root, bring its entry for `<tag>` in line with the release body by following the `generate-changelog` skill (`.agents/skills/generate-changelog/SKILL.md`): add the entry if it is missing, or replace it if it differs from the release. Do not edit other entries, do not commit unless the user asks, and mention the update in the final report. If `CHANGELOG.md` does not exist, leave it alone and mention that `generate-changelog` can create it.
+After creating or editing the release, when `CHANGELOG.md` exists at the repository root, bring its entry for `<tag>` in line with the release body by following the `generate-changelog` skill (`.agents/skills/generate-changelog/SKILL.md`): add the entry if it is missing, or replace it if it differs from the release. Both the release body and changelog entry must omit changes under `.agents/` and `.github/`. Do not edit other entries, do not commit unless the user asks, and mention the update in the final report. If `CHANGELOG.md` does not exist, leave it alone and mention that `generate-changelog` can create it.
 
 ## Constraints
 

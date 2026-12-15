@@ -7,6 +7,8 @@ description: Generate or update CHANGELOG.md for the OpenCode Go Usage Tracker V
 
 Write `CHANGELOG.md` at the repository root with one entry per git tag, newest first, matching the style of <https://github.com/gluons/vscode-opencode-tracker/releases>. If the file already exists, add the missing tags and leave existing entries alone.
 
+Exclude all changes under `.agents/` and `.github/` from changelog entries. When a commit changes both excluded and in-scope files, describe only its in-scope changes.
+
 ## Gather the facts
 
 1. Refresh tags and list them newest first:
@@ -21,16 +23,17 @@ Write `CHANGELOG.md` at the repository root with one entry per git tag, newest f
    ```sh
    gh release view <tag> --json body
    ```
-   Reuse the body's sections and bullets as written, with only these conversions, so the entry matches the format below:
+   Reuse the body's in-scope sections and bullets as written, omitting any content that describes changes under `.agents/` or `.github/`, so the entry matches the format below:
    - Drop the release title; the `## <tag>` heading replaces it.
    - Order the sections as listed below, even when the release lists them in another order.
    - Drop the `**Full changelog:**` line and write the compare link in the changelog's style described below.
 5. When a tag has no release, or `gh` is unavailable or unauthenticated, compose the entry from the history instead:
    ```sh
-   git log --oneline <prev>..<tag>
-   git diff --stat <prev>..<tag>
+   git log --oneline <prev>..<tag> -- . ':(exclude).agents/**' ':(exclude).github/**'
+   git diff --stat <prev>..<tag> -- . ':(exclude).agents/**' ':(exclude).github/**'
+   git diff <prev>..<tag> -- . ':(exclude).agents/**' ':(exclude).github/**'
    ```
-   Read the diffs for anything user-facing or breaking. Never invent changes.
+   Read the in-scope diffs for anything user-facing or breaking. For commits that also touch excluded paths, describe only their in-scope changes. Never invent changes.
 
 ## Entry format
 
