@@ -1,4 +1,6 @@
 # OpenCode Go Usage Tracker
+[![Visual Studio Marketplace Version](https://vsmarketplacebadges.dev/version/gluons.opencode-go-usage-tracker.svg?style=flat-square)](https://marketplace.visualstudio.com/items?itemName=gluons.opencode-go-usage-tracker)
+[![Open VSX Version](https://img.shields.io/open-vsx/v/gluons/opencode-go-usage-tracker?style=flat-square)](https://open-vsx.org/extension/gluons/opencode-go-usage-tracker)
 
 A VS Code extension that shows your [OpenCode Go](https://opencode.ai/docs/console/go/)
 subscription usage inside the editor. It reports the 5-hour rolling, weekly,

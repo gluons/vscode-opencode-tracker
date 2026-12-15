@@ -41,6 +41,18 @@
     "ai",
     "monitor"
   ],
+  "badges": [
+    {
+      "url": "https://vsmarketplacebadges.dev/version/gluons.opencode-go-usage-tracker.svg?style=flat-square",
+      "href": "https://marketplace.visualstudio.com/items?itemName=gluons.opencode-go-usage-tracker",
+      "description": "Visual Studio Marketplace Version"
+    },
+    {
+      "url": "https://img.shields.io/open-vsx/v/gluons/opencode-go-usage-tracker?style=flat-square",
+      "href": "https://open-vsx.org/extension/gluons/opencode-go-usage-tracker",
+      "description": "Open VSX Version"
+    }
+  ],
   "contributes": {
     "viewsContainers": {
       "activitybar": [
