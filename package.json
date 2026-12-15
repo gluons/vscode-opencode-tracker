@@ -32,6 +32,14 @@
   "categories": [
     "Other"
   ],
+  "keywords": [
+    "opencode",
+    "usage",
+    "quota",
+    "tracker",
+    "ai",
+    "monitor"
+  ],
   "contributes": {
     "viewsContainers": {
       "activitybar": [
