@@ -89,6 +89,7 @@ After the changelog is written and verified, commit it, then move the release ta
 2. Commit with a Gitmoji message following `.github/copilot-commit-message-instructions.md`:
    - `📝 Add changelog` when the file is new, `📝 Update changelog` when it already existed.
    - Sign the commit if possible. Check `git config --get commit.gpgsign` and `git config user.signingkey`; if a signing key is configured, sign with `git commit -S`. If signing fails or no key is configured, commit unsigned and say so in the final report.
+   - Do not add a co-author trailer to the commit.
 3. Check whether the commit before the changelog commit (the parent of the new commit) carries a tag:
    ```sh
    git tag --points-at <parent>
