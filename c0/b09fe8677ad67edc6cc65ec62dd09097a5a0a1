@@ -1,0 +1,19 @@
+CHANGELOG.md
+  s_58d1879c11c90c::t_76563306ac0790 5-12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c0b09fe8677ad67edc6cc65ec62dd09097a5a0a1",
+  "prompts": {},
+  "sessions": {
+    "s_58d1879c11c90c": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "14229141-a368-4f54-96c4-825487c365b9",
+        "model": "unknown"
+      },
+      "human_author": "Saran Tanpituckpong <sarunta@gmail.com>"
+    }
+  }
+}
