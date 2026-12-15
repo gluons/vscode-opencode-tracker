@@ -1,0 +1,19 @@
+.vscodeignore
+  s_571e48fdff0196::t_28961d88d4b473 2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "018165b2a2ee663695cdd6cc33a7d3311e0230e4",
+  "prompts": {},
+  "sessions": {
+    "s_571e48fdff0196": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "ff5123fb-9d07-4ea7-8824-58af12d33a40",
+        "model": "unknown"
+      },
+      "human_author": "Saran Tanpituckpong <sarunta@gmail.com>"
+    }
+  }
+}
