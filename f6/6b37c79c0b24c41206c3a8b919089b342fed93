@@ -1,0 +1,21 @@
+.agents/skills/generate-changelog/SKILL.md
+  s_465594a94b525d::t_420a67554919ee 10-11,26,32-34,36
+.agents/skills/github-release/SKILL.md
+  s_465594a94b525d::t_fa85e906940782 12-13,30-37,65
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f66b37c79c0b24c41206c3a8b919089b342fed93",
+  "prompts": {},
+  "sessions": {
+    "s_465594a94b525d": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "982cf550-e0d6-4cd0-9c09-8fe1a8e063aa",
+        "model": "unknown"
+      },
+      "human_author": "Saran Tanpituckpong <sarunta@gmail.com>"
+    }
+  }
+}
