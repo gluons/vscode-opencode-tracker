@@ -1,0 +1,14 @@
+package.json
+  h_fd41433461f86b 8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "2817ab558e2b67b9a0a56195e6fdbccd769f38e3",
+  "prompts": {},
+  "humans": {
+    "h_fd41433461f86b": {
+      "author": "Saran Tanpituckpong <sarunta@gmail.com>"
+    }
+  }
+}
