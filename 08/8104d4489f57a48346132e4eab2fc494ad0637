@@ -1,0 +1,19 @@
+package.json
+  s_24f74f20037381::t_6b4aa56fe2967e 35-42
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "088104d4489f57a48346132e4eab2fc494ad0637",
+  "prompts": {},
+  "sessions": {
+    "s_24f74f20037381": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "5292c73b-e6cb-4610-bda3-3bf609314366",
+        "model": "unknown"
+      },
+      "human_author": "Saran Tanpituckpong <sarunta@gmail.com>"
+    }
+  }
+}
